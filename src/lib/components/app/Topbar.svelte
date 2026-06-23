@@ -20,8 +20,8 @@
     onToggleMobileNav = () => {}
   } = $props();
 
-  const lockupLight = `${base}/brand/wealthy-lockup-light.svg?v=1`;
-  const lockupDark = `${base}/brand/wealthy-lockup-dark.svg?v=1`;
+  const lockupLight = `${base}/brand/wealthy-lockup-light.svg?v=2`;
+  const lockupDark = `${base}/brand/wealthy-lockup-dark.svg?v=2`;
 
   const shortCrumbs = $derived(crumbs.length > 3 ? [crumbs[0], '...', crumbs[crumbs.length - 1]] : crumbs);
 

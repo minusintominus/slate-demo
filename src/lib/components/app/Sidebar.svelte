@@ -39,10 +39,10 @@
     { id: 'fx', label: 'FX', icon: Icons.fx, disabled: true }
   ];
 
-  const lockupLight = `${base}/brand/wealthy-lockup-light.svg?v=1`;
-  const lockupDark = `${base}/brand/wealthy-lockup-dark.svg?v=1`;
+  const lockupLight = `${base}/brand/wealthy-lockup-light.svg?v=2`;
+  const lockupDark = `${base}/brand/wealthy-lockup-dark.svg?v=2`;
   const poweredBySrc = $derived(
-    `${base}/brand/powered-by-wealthy-${theme === 'dark' ? 'dark' : 'light'}.svg?v=1`
+    `${base}/brand/powered-by-wealthy-${theme === 'dark' ? 'dark' : 'light'}.svg?v=2`
   );
 
   const handleNav = (id) => {

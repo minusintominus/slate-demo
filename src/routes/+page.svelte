@@ -21,24 +21,31 @@
 
   const portalClientHome = `${base}/portal/dashboard`;
   const portalComplianceHome = `${base}/portal/compliance/inbox`;
-  const lockupLight = `${base}/brand/wealthy-lockup-light.svg?v=1`;
-  const lockupDark = `${base}/brand/wealthy-lockup-dark.svg?v=1`;
+  const lockupLight = `${base}/brand/wealthy-lockup-light.svg?v=2`;
+  const lockupDark = `${base}/brand/wealthy-lockup-dark.svg?v=2`;
 
-  const runFeatures = [
-    'Overnight reconciliation across custodians',
-    'Advisor-ready household briefings',
-    'Book-aware insights and drift alerts'
+  const wmFeatures = [
+    'Unified book management',
+    'Instant pre-meeting briefs',
+    'A unified view of held-away assets'
   ];
-  const monetizeFeatures = [
-    'Multi-issuer structured product RFQ',
-    'FundSERV routing and barrier tracking',
-    'Live quote board across issuers'
+  const clientFeatures = [
+    'Collaborative goal setting',
+    'Secure document vault',
+    'Real-time transparency for clients'
   ];
-  const growFeatures = [
-    'M&A and succession signal scoring',
-    'Pipeline-ranked prospect intelligence',
-    'Advisor-ready outreach briefings'
+  const complianceFeatures = [
+    'Automated KYC/AML',
+    'Risk threshold alerts',
+    'Audit-ready document trails'
   ];
+
+  const currentDateLabel = new Intl.DateTimeFormat('en-US', {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric'
+  }).format(new Date());
 
   onMount(() => {
     if (!browser) return;
@@ -56,19 +63,19 @@
     }
   });
 
-  function pickRun() {
+  function pickWm() {
     setDemoRole('wm');
     goto('/workspace/overview');
   }
 
-  function pickMonetize() {
-    setDemoRole('wm');
-    goto('/investments/structured-products');
+  function pickClient() {
+    setDemoRole('client');
+    window.location.href = portalClientHome;
   }
 
-  function pickGrow() {
-    setDemoRole('wm');
-    goto('/workspace/clients');
+  function pickCompliance() {
+    setDemoRole('compliance');
+    window.location.href = portalComplianceHome;
   }
 
   function toggleTheme() {
@@ -181,7 +188,7 @@
           >
           <a
             class="role-nav-cta"
-            href="https://usewealthy.com"
+            href="https://cal.com/usewealthy/intro"
             target="_blank"
             rel="noopener noreferrer"
             onclick={closeMobileNav}>Request a Private Briefing</a
@@ -212,11 +219,10 @@
 
   <main class="role-main">
     <section class="role-hero">
-      <div class="role-hero-meta">Founding firms · $50M–$5B AUM · Platform demo</div>
-      <h1 class="role-title">The operating layer for Canadian wealth.</h1>
+      <div class="role-hero-meta">{currentDateLabel} · Role selection</div>
+      <h1 class="role-title">Welcome to Wealthy</h1>
       <p class="role-hero-sub">
-        One system for prospecting, structured products, and the household book — unified in a single layer.
-        Select a workflow to begin.
+        Experience the operating layer for Canadian wealth. Select a role to begin.
       </p>
     </section>
 
@@ -226,18 +232,18 @@
           <button
             type="button"
             class="role-card role-card--wm"
-            onclick={pickRun}
-            aria-label="Open Run — Household book"
+            onclick={pickWm}
+            aria-label="Open Wealth Manager workstation"
           >
             <div class="role-card-body">
               <span class="role-card-pill">Recommended start</span>
               <div class="role-card-icon-wrap" aria-hidden="true">
                 {@html Icons.table}
               </div>
-              <h2 class="role-card-h">Run · Household book</h2>
-              <p class="role-card-p">Overnight reconciliation across custodians and every account type — your unified book layer.</p>
+              <h2 class="role-card-h">Wealth Manager</h2>
+              <p class="role-card-p">Advisor mission control for meetings, portfolio health, and daily workflows.</p>
               <div class="role-module-list">
-                {#each runFeatures as line}
+                {#each wmFeatures as line}
                   <div class="role-module-row">
                     <span class="role-module-row-label">{line}</span>
                   </div>
@@ -252,25 +258,25 @@
           <button
             type="button"
             class="role-card role-card--client"
-            onclick={pickMonetize}
-            aria-label="Open Monetize — Structured products"
+            onclick={pickClient}
+            aria-label="Open Client view"
           >
             <div class="role-card-body">
-              <span class="role-card-pill">Monetize</span>
+              <span class="role-card-pill">You deliver this</span>
               <div class="role-card-icon-wrap" aria-hidden="true">
                 {@html Icons.spark}
               </div>
-              <h2 class="role-card-h">Monetize · Structured products</h2>
-              <p class="role-card-p">Multi-issuer RFQ, FundSERV routing, and barrier tracking in one place.</p>
+              <h2 class="role-card-h">Client</h2>
+              <p class="role-card-p">White-labeled client portal for clarity and trust. You stay at the center.</p>
               <div class="role-module-list">
-                {#each monetizeFeatures as line}
+                {#each clientFeatures as line}
                   <div class="role-module-row">
                     <span class="role-module-row-label">{line}</span>
                   </div>
                 {/each}
               </div>
               <span class="role-card-foot"
-                >Open RFQ desk <span class="role-card-foot-arrow" aria-hidden="true">→</span></span
+                >Enter client view <span class="role-card-foot-arrow" aria-hidden="true">→</span></span
               >
             </div>
           </button>
@@ -278,25 +284,25 @@
           <button
             type="button"
             class="role-card role-card--compliance"
-            onclick={pickGrow}
-            aria-label="Open Grow — Prospect intelligence"
+            onclick={pickCompliance}
+            aria-label="Open Compliance view"
           >
             <div class="role-card-body">
-              <span class="role-card-pill">Grow</span>
+              <span class="role-card-pill">Runs with you</span>
               <div class="role-card-icon-wrap" aria-hidden="true">
                 {@html Icons.file}
               </div>
-              <h2 class="role-card-h">Grow · Prospect intelligence</h2>
-              <p class="role-card-p">Score households against live signals, then deliver briefings your advisors can act on.</p>
+              <h2 class="role-card-h">Compliance</h2>
+              <p class="role-card-p">Audit-ready signals and KYC/AML workflows running in the background.</p>
               <div class="role-module-list">
-                {#each growFeatures as line}
+                {#each complianceFeatures as line}
                   <div class="role-module-row">
                     <span class="role-module-row-label">{line}</span>
                   </div>
                 {/each}
               </div>
               <span class="role-card-foot"
-                >View pipeline <span class="role-card-foot-arrow" aria-hidden="true">→</span></span
+                >Enter compliance <span class="role-card-foot-arrow" aria-hidden="true">→</span></span
               >
             </div>
           </button>
@@ -307,14 +313,14 @@
     <footer class="role-bottom-strip" aria-label="Footer">
       <div class="role-bottom-disclaimer">
         <p class="role-footer-copy">
-          Wealthy is a product demonstration for Canadian wealth firms. In production, your firm connects
-          custodian feeds, CRM, and policy — with in-country data residency. This build uses synthetic data only.
+          Wealthy is a product demonstration. In production, your firm would connect identity, custody,
+          and policy. This build uses synthetic data only.
         </p>
       </div>
       <p class="role-footer-util">
-        <span>Custodian-agnostic overlay</span>
+        <span>Custodian-agnostic workflows</span>
         <span class="role-footer-util-sep" aria-hidden="true">·</span>
-        <span>No migration · no rip-and-replace</span>
+        <span>Advisor-led access model</span>
       </p>
     </footer>
   </main>

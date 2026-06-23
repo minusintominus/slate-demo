@@ -77,13 +77,13 @@ window.Wealthy.fmt = { money: fmtMoney, pct: fmtPct, num: fmtNum, bps: fmtBps, r
  * assets resolve on the same host as the Kit app (../brand → site root /brand).
  */
 window.Wealthy.BRAND = {
-  lockupLight: '../brand/wealthy-lockup-light.svg?v=1',
-  lockupDark: '../brand/wealthy-lockup-dark.svg?v=1',
-  poweredByLight: '../brand/powered-by-wealthy-light.svg?v=1',
-  poweredByDark: '../brand/powered-by-wealthy-dark.svg?v=1',
-  faviconLight: '../brand/favicon.png',
-  faviconDark: '../brand/favicon-dark.png',
-  appleTouchIcon: '../brand/apple-touch-icon.png',
+  lockupLight: '../brand/wealthy-lockup-light.svg?v=2',
+  lockupDark: '../brand/wealthy-lockup-dark.svg?v=2',
+  poweredByLight: '../brand/powered-by-wealthy-light.svg?v=2',
+  poweredByDark: '../brand/powered-by-wealthy-dark.svg?v=2',
+  faviconLight: '../brand/favicon.ico',
+  faviconDark: '../brand/favicon.ico',
+  appleTouchIcon: '../brand/apple-touch-icon.png?v=2',
 };
 
 /**

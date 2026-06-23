@@ -3,7 +3,7 @@ import { base } from '$app/paths';
 import { writable } from 'svelte/store';
 import { getMergedClientBook } from '$lib/domain/book.js';
 
-const brandFaviconHref = () => `${base}/favicon.svg?v=1`;
+const brandFaviconHref = () => `${base}/favicon.svg?v=2`;
 
 const syncBrandFavicons = () => {
   if (!browser) return;
