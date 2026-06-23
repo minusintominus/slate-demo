@@ -1,9 +1,9 @@
-// Slate — Intake screens: workspace entry, Upload (empty state), Parsing, Parse Review
+// Wealthy — Intake screens: workspace entry, Upload (empty state), Parsing, Parse Review
 
-const { Icons, fmt, STATEMENTS, POSITIONS, ACCOUNTS, HOUSEHOLD } = window.Slate;
-const BRAND = window.Slate.BRAND || {
-  lockupLight: '../brand/slate-lockup-light.png?v=2',
-  lockupDark: '../brand/slate-lockup-dark.png?v=2',
+const { Icons, fmt, STATEMENTS, POSITIONS, ACCOUNTS, HOUSEHOLD } = window.Wealthy;
+const BRAND = window.Wealthy.BRAND || {
+  lockupLight: '../brand/wealthy-lockup-light.svg?v=1',
+  lockupDark: '../brand/wealthy-lockup-dark.svg?v=1',
   faviconLight: '../brand/favicon.png',
   faviconDark: '../brand/favicon-dark.png',
   appleTouchIcon: '../brand/apple-touch-icon.png',
@@ -65,7 +65,7 @@ function UploadScreen({ onUpload }) {
             </p>
           )}
           <p className="text-2" style={{ maxWidth: 620, marginTop: intakeFor ? 6 : 8 }}>
-            Drop one or more PDF brokerage statements. Slate parses them in seconds, reconciles across custodians, and builds the dashboards.
+            Drop one or more PDF brokerage statements. Wealthy parses them in seconds, reconciles across custodians, and builds the dashboards.
           </p>
         </div>
         <div className="meta" style={{ maxWidth: 360 }}>
@@ -86,7 +86,7 @@ function UploadScreen({ onUpload }) {
           or{' '}
           <button type="button" className="intake-browse-link" onClick={onUpload}>browse files</button>
           . Up to 200 MB total.
-          Slate uses on-device OCR with no statements stored on disk.
+          Wealthy uses on-device OCR with no statements stored on disk.
         </div>
         <div className="row gap-8 mt-12">
           <span className="tag">256-bit encryption</span>
@@ -109,7 +109,7 @@ function UploadScreen({ onUpload }) {
         <div className="card" style={{ padding: 22 }}>
           <div className="label">Step 3</div>
           <div className="serif" style={{ fontSize: 20, marginTop: 4, fontWeight: 600 }}>Discuss with the client</div>
-          <p className="text-2 mt-8" style={{ fontSize: 13 }}>Slate flags concentration, tax, and cash-drag opportunities before your next meeting.</p>
+          <p className="text-2 mt-8" style={{ fontSize: 13 }}>Wealthy flags concentration, tax, and cash-drag opportunities before your next meeting.</p>
         </div>
       </div>
     </div>
@@ -190,7 +190,7 @@ function ReviewScreen({ onConfirm }) {
             Pulled from PDFs uploaded today at 14:02. Highlighted rows need your eye — names that didn't auto-match, lots without cost basis, or values that crossed a threshold.
           </p>
         </div>
-        <div className="meta" title="Slate's confidence that the parsed positions match the source statements." style={{ cursor:'help' }}>
+        <div className="meta" title="Wealthy's confidence that the parsed positions match the source statements." style={{ cursor:'help' }}>
           <span className="label">Confidence</span>
           <span className="num" style={{ fontSize: 22 }}>94%</span>
           <span className="label">{POSITIONS.length} positions · {fmt.money(total, {compact:true})}</span>
@@ -261,4 +261,4 @@ function ReviewScreen({ onConfirm }) {
   );
 }
 
-window.Slate.Intake = { WorkspaceStartScreen, UploadScreen, ParsingScreen, ReviewScreen };
+window.Wealthy.Intake = { WorkspaceStartScreen, UploadScreen, ParsingScreen, ReviewScreen };

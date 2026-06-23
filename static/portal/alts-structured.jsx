@@ -1,10 +1,10 @@
-// Slate — Alternative Investments + Structured Products screens.
+// Wealthy — Alternative Investments + Structured Products screens.
 // Each is a tabbed page sized for the way an RM actually works through these books.
 
 const { Icons, fmt, ALT_DEALS, ALT_THESES, ALT_STRATEGY_MIX, ALT_JCURVE,
         ALT_CASHFLOW, ALT_UNFUNDED_LADDER,
         SP_RFQ, SP_QUOTES, SP_TEMPLATES, SP_HISTORY, SP_BOOK, SP_CALENDAR,
-        Charts, HOUSEHOLD } = window.Slate;
+        Charts, HOUSEHOLD } = window.Wealthy;
 
 const STRUCTURED_OPPORTUNITY_OPTIN_KEY = 'slate-structured-opportunity-optin';
 
@@ -843,7 +843,7 @@ function StructuredScreen({ clientView = false }) {
           <p className="text-2 mt-8" style={{ maxWidth: 720 }}>
             {clientView
               ? 'Your structured notes, key dates, and any new income ideas your advisor is sizing with you — with comparable quotes in one place.'
-              : 'Slate displays quotes from multiple issuers in parallel, normalizes terms for an apples-to-apples comparison and tracks fill quantity.'}
+              : 'Wealthy displays quotes from multiple issuers in parallel, normalizes terms for an apples-to-apples comparison and tracks fill quantity.'}
           </p>
         </div>
         <span className={clientView ? 'tag accent' : 'tag warn'}>
@@ -1641,8 +1641,8 @@ function TemplatesTab({ setTab }) {
 
 /** WM Pulse tab 3 — active alts sleeve, issuer offers, subscription cadence (+ book toggle). */
 function WmAltsStructuredUnifiedDesk({ navigate, clientId }) {
-  const Pb = window.Slate.Copy && window.Slate.Copy.productBuilder;
-  const WmE = window.Slate.Copy && window.Slate.Copy.workspace && window.Slate.Copy.workspace.wmEmptyStates;
+  const Pb = window.Wealthy.Copy && window.Wealthy.Copy.productBuilder;
+  const WmE = window.Wealthy.Copy && window.Wealthy.Copy.workspace && window.Wealthy.Copy.workspace.wmEmptyStates;
   const [scope, setScope] = React.useState('client');
   const desk = scope === 'book';
   return (
@@ -1706,4 +1706,4 @@ function WmAltsStructuredUnifiedDesk({ navigate, clientId }) {
   );
 }
 
-window.Slate.AltsStructured = { AltsScreen, StructuredScreen, WmAltsStructuredUnifiedDesk };
+window.Wealthy.AltsStructured = { AltsScreen, StructuredScreen, WmAltsStructuredUnifiedDesk };

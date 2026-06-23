@@ -1,7 +1,7 @@
-// Slate — analytics helpers (mirrors src/lib/analytics.ts in handoff)
+// Wealthy — analytics helpers (mirrors src/lib/analytics.ts in handoff)
 (function () {
 
-const { POSITIONS, ACCOUNTS, HOUSEHOLD, INSIGHTS } = window.Slate;
+const { POSITIONS, ACCOUNTS, HOUSEHOLD, INSIGHTS } = window.Wealthy;
 
 const sum = (arr, f = x => x) => arr.reduce((a, b) => a + f(b), 0);
 
@@ -65,6 +65,6 @@ const ASSET_LABELS = {
   commodity: 'Commodity',
 };
 
-window.Slate.analytics = { totals, allocation, sectorBreakdown, accountTotals, concentrations, filtered, ASSET_LABELS, sum };
+window.Wealthy.analytics = { totals, allocation, sectorBreakdown, accountTotals, concentrations, filtered, ASSET_LABELS, sum };
 
 })();

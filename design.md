@@ -1,6 +1,6 @@
-# Slate · Design
+# Wealthy · Design
 
-A reference for the visual language, interaction patterns, and writing voice of Slate. Written for designers, engineers, and AI collaborators extending the product.
+A reference for the visual language, interaction patterns, and writing voice of Wealthy. Written for designers, engineers, and AI collaborators extending the product.
 
 The audience this UI is built for is a relationship manager (RM) at a private bank or family office serving UHNW clients ($30M–$2B+). That audience has shaped every decision below.
 
@@ -13,7 +13,7 @@ The audience this UI is built for is a relationship manager (RM) at a private ba
 Five principles that override everything else:
 
 1. **Earned ink.** If a line, color, divider, or tag isn't doing semantic work, remove it. Defaults: no borders, no fills, no chrome.
-2. **Editorial, not enterprise.** Slate looks closer to a thoughtful financial publication (FT Weekend, Stratechery, Lex columns) than to a dashboard. Serif display type, generous leading, and quiet hierarchy do the heavy lifting.
+2. **Editorial, not enterprise.** Wealthy looks closer to a thoughtful financial publication (FT Weekend, Stratechery, Lex columns) than to a dashboard. Serif display type, generous leading, and quiet hierarchy do the heavy lifting.
 3. **Numbers are a first-class citizen.** Tabular numerals are non-negotiable. Currency, percentages, and dates are right-aligned in tables and use the mono family. Financial precision is a visual property, not just a data property.
 4. **Speak the user's language.** RMs do not need to be told what concentration risk is or what an unfunded commitment is. Describe what's on screen; never lecture. (See §11.)
 5. **Mobile parity.** The product must feel as considered on a 360px phone as on a 1920px monitor. Mobile is not a degraded view of desktop; it is a parallel composition with its own rhythm.
@@ -330,7 +330,7 @@ Hover **never** changes layout; it changes color and shadow only.
 
 ## 11. Voice & tone (writing)
 
-This is where most products fall down. Slate's writing rules:
+This is where most products fall down. Wealthy's writing rules:
 
 ### Describe what's on screen. Never lecture.
 
@@ -350,7 +350,7 @@ This is where most products fall down. Slate's writing rules:
 
 The serif `H1` plus a `<p className="text-2 mt-8">` paragraph in the page-header is allowed an *editorial* register — it's setting up the page. Example:
 
-> *"Quote one trade across 10 dealers in parallel. Slate normalizes terms so the comparison is apples-to-apples, tracks issuer fill quality, and watches the existing book's barriers and observation calendar."*
+> *"Quote one trade across 10 dealers in parallel. Wealthy normalizes terms so the comparison is apples-to-apples, tracks issuer fill quality, and watches the existing book's barriers and observation calendar."*
 
 Inside the page (subtitles, tooltips, table cells), keep it tight.
 
@@ -378,7 +378,7 @@ Mobile is a parallel composition, not a degraded view.
 | | Desktop | Tablet (≤1024) | Mobile (≤768) | Tiny (≤380) |
 |---|---|---|---|---|
 | Sidebar | 240px sticky rail | 200px rail | hidden behind hamburger | same |
-| Topbar | Crumbs / search / theme / download / avatar | same, less padding | `[≡] [S Slate · Section] [☾]` | wordmark hides |
+| Topbar | Crumbs / search / theme / download / avatar | same, less padding | `[≡] [W Wealthy · Section] [☾]` | wordmark hides |
 | H1 | 44 | 36 | 26 | 22 |
 | KPI strip | `auto-fit minmax(170px, 1fr)` | same | 2 cols | 1 col |
 | `.grid-2/3/3-2` | full | mostly stacked | 1 col | 1 col |
@@ -388,7 +388,7 @@ Mobile is a parallel composition, not a degraded view.
 The trickiest piece. Brand presence is non-negotiable on mobile (it's the only place the wordmark appears once the sidebar is hidden). The pattern is:
 
 ```
-[≡]  [S Slate · Briefing]                              [☾]
+[≡]  [W Wealthy · Briefing]                              [☾]
 ```
 
 - Brand wordmark and section share the **same display font, same size (17px), same line-height (1.2)** — so they sit on the same baseline naturally without typography hacks.
@@ -440,7 +440,7 @@ This list matters as much as the do's:
 - **No skeleton loaders.** This is a prototype; a real product would add them, but the skeleton-pulse aesthetic is jarring against editorial calm. If we add them, they'll be quiet — a single low-opacity placeholder, not a flickering shimmer.
 - **No toasts / snackbars.** UHNW workflows benefit from durable, scannable feedback (a row in a log, an updated count). Toasts disappear; serious work needs receipts.
 - **No modal-everywhere.** Drilldowns happen in-place (the cashflow per-quarter panel) or in a routed sub-view (holding detail), not in floating modals. The exception is destructive confirmation, where a modal is appropriate.
-- **No left-rail filters.** Filters live at the *top* of the content, in a chip strip (FilterBar) or in the table-header row. Slate's spine is editorial, not Salesforce.
+- **No left-rail filters.** Filters live at the *top* of the content, in a chip strip (FilterBar) or in the table-header row. Wealthy's spine is editorial, not Salesforce.
 - **No hamburger on desktop.** The sidebar is always visible. Hamburger is mobile-only.
 - **No empty states with illustrations.** Empty states get a quiet centered message in `--ink-3` — no "no results found 😢 here's a friendly raccoon".
 - **No social/colored progress arcs.** Progress is a thin track and a fill, ink on rule. The aesthetic is "fine pencil drawing of progress," not "gauge dashboard."
@@ -451,7 +451,7 @@ This list matters as much as the do's:
 
 ## 15. Working with this design — for AI collaborators
 
-If you're an AI extending Slate, here is the heuristic stack to apply, in order:
+If you're an AI extending Wealthy, here is the heuristic stack to apply, in order:
 
 1. **Does the existing pattern cover this?** Look at how a sibling page solves the same problem before inventing. KPI strips, section headers, drilldown panels, tag pills, margin notes — these are the vocabulary.
 2. **What's the right level of editorial copy?** Re-read §11. If a subtitle or tooltip is more than one sentence, it's probably preachy. Cut it.
@@ -464,7 +464,7 @@ A useful test for any new component or page:
 
 > *Could this be on the cover of an FT Weekend money supplement and not look out of place?*
 
-If yes, it probably fits Slate. If no, ask why not.
+If yes, it probably fits Wealthy. If no, ask why not.
 
 ---
 
@@ -492,4 +492,4 @@ font-family: var(--font-mono)      /* numbers, dates, IDs */
 .tabs  /* horizontal-scroll on mobile */
 ```
 
-That's most of Slate's design system in one page.
+That's most of Wealthy's design system in one page.

@@ -1,4 +1,4 @@
-// Slate — persisted WM-created households (demo: localStorage)
+// Wealthy — persisted WM-created households (demo: localStorage)
 
 (function () {
   const KEY = 'slate-custom-clients';
@@ -82,6 +82,6 @@
     return load();
   }
 
-  window.Slate = window.Slate || {};
-  window.Slate.ClientStore = { addClient, get, update, list, load, save, EVENT_CHANGED: CHANGED };
+  window.Wealthy = window.Wealthy || {};
+  window.Wealthy.ClientStore = { addClient, get, update, list, load, save, EVENT_CHANGED: CHANGED };
 })();

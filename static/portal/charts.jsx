@@ -1,4 +1,4 @@
-// Slate — chart primitives (small, hand-rolled SVG)
+// Wealthy — chart primitives (small, hand-rolled SVG)
 
 const Charts = {};
 
@@ -353,4 +353,4 @@ Charts.StackedCashflow = ({ data, sources, formatValue, height = 320 }) => {
   );
 };
 
-window.Slate.Charts = Charts;
+window.Wealthy.Charts = Charts;

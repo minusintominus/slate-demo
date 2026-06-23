@@ -55,22 +55,22 @@
     <footer class="disclaimer">
       <div class="disclaimer-inner">
         <div class="disclaimer-head">
-          <span class="disclaimer-mark">Slate</span>
+          <span class="disclaimer-mark">Wealthy</span>
           <span class="disclaimer-divider"></span>
           <span class="disclaimer-summary">Demo · synthetic data · no real client communication or transactions.</span>
         </div>
         <div class="disclaimer-body">
           <p>
-            Slate is a technology provider; this environment exists only to demonstrate the software. Wealth-management firms that license Slate operate it in their own infrastructure — every household, account, holding, follow-up, RFQ, and forecast shown here is synthetic. In a production deployment, the licensee firm hosts and controls all client data; Slate does not store, process, transmit, or have visibility into it.
+            Wealthy is a technology provider; this environment exists only to demonstrate the software. Wealth-management firms that license Wealthy operate it in their own infrastructure — every household, account, holding, follow-up, RFQ, and forecast shown here is synthetic. In a production deployment, the licensee firm hosts and controls all client data; Wealthy does not store, process, transmit, or have visibility into it.
           </p>
           <p>
-            Slate makes no representations or warranties about the accuracy, completeness, suitability, security, or confidentiality of any data, calculation, model output, or workflow shown. Nothing on this site is investment, tax, legal, or accounting advice, and no client communication, order, wire, or external request is actually sent from here.
+            Wealthy makes no representations or warranties about the accuracy, completeness, suitability, security, or confidentiality of any data, calculation, model output, or workflow shown. Nothing on this site is investment, tax, legal, or accounting advice, and no client communication, order, wire, or external request is actually sent from here.
           </p>
           <p>
             The features shown in this demo are exploratory and are being shared to gather feedback. They are not a commitment, roadmap, or specification — any production version, if ever built, may differ materially or omit these features entirely.
           </p>
           <p>
-            Slate is not a registered investment adviser, broker-dealer, custodian, or other regulated financial institution in any jurisdiction. Nothing on this site is an offer, recommendation, or solicitation to buy or sell any security, fund, or instrument; performance lines, dealer quotes, multiples, and forecasts are hypothetical. Custodian names, dealer names, sponsors, tickers, indices, and benchmarks are used illustratively — no endorsement or relationship is implied, and all trademarks remain the property of their respective owners.
+            Wealthy is not a registered investment adviser, broker-dealer, custodian, or other regulated financial institution in any jurisdiction. Nothing on this site is an offer, recommendation, or solicitation to buy or sell any security, fund, or instrument; performance lines, dealer quotes, multiples, and forecasts are hypothetical. Custodian names, dealer names, sponsors, tickers, indices, and benchmarks are used illustratively — no endorsement or relationship is implied, and all trademarks remain the property of their respective owners.
           </p>
           <p>
             Please do not enter real personal or sensitive data into form fields; this demo is not designed for live use and any input may persist in your browser's local storage. The build is shared for evaluation under confidence — please do not redistribute, screenshot publicly, or quote it without permission. Contents are a snapshot and may change between sessions.

@@ -21,31 +21,24 @@
 
   const portalClientHome = `${base}/portal/dashboard`;
   const portalComplianceHome = `${base}/portal/compliance/inbox`;
-  const lockupLight = `${base}/brand/slate-lockup-light.png?v=2`;
-  const lockupDark = `${base}/brand/slate-lockup-dark.png?v=2`;
+  const lockupLight = `${base}/brand/wealthy-lockup-light.svg?v=1`;
+  const lockupDark = `${base}/brand/wealthy-lockup-dark.svg?v=1`;
 
-  const wmFeatures = [
-    'Unified book management',
-    'Instant pre-meeting briefs',
-    'A unified view of held-away assets'
+  const runFeatures = [
+    'Overnight reconciliation across custodians',
+    'Advisor-ready household briefings',
+    'Book-aware insights and drift alerts'
   ];
-  const clientFeatures = [
-    'Collaborative goal setting',
-    'Secure document vault',
-    'Real-time transparency for clients'
+  const monetizeFeatures = [
+    'Multi-issuer structured product RFQ',
+    'FundSERV routing and barrier tracking',
+    'Live quote board across issuers'
   ];
-  const complianceFeatures = [
-    'Automated KYC/AML',
-    'Risk threshold alerts',
-    'Audit-ready document trails'
+  const growFeatures = [
+    'M&A and succession signal scoring',
+    'Pipeline-ranked prospect intelligence',
+    'Advisor-ready outreach briefings'
   ];
-
-  const currentDateLabel = new Intl.DateTimeFormat('en-US', {
-    weekday: 'long',
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric'
-  }).format(new Date());
 
   onMount(() => {
     if (!browser) return;
@@ -63,19 +56,19 @@
     }
   });
 
-  function pickWm() {
+  function pickRun() {
     setDemoRole('wm');
     goto('/workspace/overview');
   }
 
-  function pickClient() {
-    setDemoRole('client');
-    window.location.href = portalClientHome;
+  function pickMonetize() {
+    setDemoRole('wm');
+    goto('/investments/structured-products');
   }
 
-  function pickCompliance() {
-    setDemoRole('compliance');
-    window.location.href = portalComplianceHome;
+  function pickGrow() {
+    setDemoRole('wm');
+    goto('/workspace/clients');
   }
 
   function toggleTheme() {
@@ -150,7 +143,7 @@
   <header class="role-topbar-shell">
     <div class="role-topbar-inner">
       <div class="role-topbar-left">
-        <a class="role-topbar-brand" href="{base}/" aria-label="Slate Private Wealth home">
+        <a class="role-topbar-brand" href="{base}/" aria-label="Wealthy home">
           <span class="role-topbar-logo-frame">
             {#if $theme === 'dark'}
               <img class="role-topbar-logo" src={lockupDark} alt="" width="240" height="60" decoding="async" />
@@ -181,17 +174,17 @@
         >
           <a
             class="role-nav-link"
-            href="https://viaslate.com/"
+            href="https://usewealthy.com/"
             target="_blank"
             rel="noopener noreferrer"
             onclick={closeMobileNav}>Main Website</a
           >
           <a
             class="role-nav-cta"
-            href="https://cal.eu/connect"
+            href="https://usewealthy.com"
             target="_blank"
             rel="noopener noreferrer"
-            onclick={closeMobileNav}>Request Walkthrough</a
+            onclick={closeMobileNav}>Request a Private Briefing</a
           >
         </nav>
       </div>
@@ -219,10 +212,11 @@
 
   <main class="role-main">
     <section class="role-hero">
-      <div class="role-hero-meta">{currentDateLabel} · Role selection</div>
-      <h1 class="role-title">Welcome to Slate</h1>
+      <div class="role-hero-meta">Founding firms · $50M–$5B AUM · Platform demo</div>
+      <h1 class="role-title">The operating layer for Canadian wealth.</h1>
       <p class="role-hero-sub">
-        Experience the new era of wealth management. Select a workstation to begin.
+        One system for prospecting, structured products, and the household book — unified in a single layer.
+        Select a workflow to begin.
       </p>
     </section>
 
@@ -232,18 +226,18 @@
           <button
             type="button"
             class="role-card role-card--wm"
-            onclick={pickWm}
-            aria-label="Open My Workstation"
+            onclick={pickRun}
+            aria-label="Open Run — Household book"
           >
             <div class="role-card-body">
               <span class="role-card-pill">Recommended start</span>
               <div class="role-card-icon-wrap" aria-hidden="true">
                 {@html Icons.table}
               </div>
-              <h2 class="role-card-h">My Workstation</h2>
-              <p class="role-card-p">Advisor mission control for meetings, portfolio health, and daily workflows.</p>
+              <h2 class="role-card-h">Run · Household book</h2>
+              <p class="role-card-p">Overnight reconciliation across custodians and every account type — your unified book layer.</p>
               <div class="role-module-list">
-                {#each wmFeatures as line}
+                {#each runFeatures as line}
                   <div class="role-module-row">
                     <span class="role-module-row-label">{line}</span>
                   </div>
@@ -258,25 +252,25 @@
           <button
             type="button"
             class="role-card role-card--client"
-            onclick={pickClient}
-            aria-label="Open Client Experience"
+            onclick={pickMonetize}
+            aria-label="Open Monetize — Structured products"
           >
             <div class="role-card-body">
-              <span class="role-card-pill">You deliver this</span>
+              <span class="role-card-pill">Monetize</span>
               <div class="role-card-icon-wrap" aria-hidden="true">
                 {@html Icons.spark}
               </div>
-              <h2 class="role-card-h">Client Experience</h2>
-              <p class="role-card-p">White-labeled client portal for clarity and trust. You stay at the center.</p>
+              <h2 class="role-card-h">Monetize · Structured products</h2>
+              <p class="role-card-p">Multi-issuer RFQ, FundSERV routing, and barrier tracking in one place.</p>
               <div class="role-module-list">
-                {#each clientFeatures as line}
+                {#each monetizeFeatures as line}
                   <div class="role-module-row">
                     <span class="role-module-row-label">{line}</span>
                   </div>
                 {/each}
               </div>
               <span class="role-card-foot"
-                >Enter client view <span class="role-card-foot-arrow" aria-hidden="true">→</span></span
+                >Open RFQ desk <span class="role-card-foot-arrow" aria-hidden="true">→</span></span
               >
             </div>
           </button>
@@ -284,25 +278,25 @@
           <button
             type="button"
             class="role-card role-card--compliance"
-            onclick={pickCompliance}
-            aria-label="Open Compliance"
+            onclick={pickGrow}
+            aria-label="Open Grow — Prospect intelligence"
           >
             <div class="role-card-body">
-              <span class="role-card-pill">Runs with you</span>
+              <span class="role-card-pill">Grow</span>
               <div class="role-card-icon-wrap" aria-hidden="true">
                 {@html Icons.file}
               </div>
-              <h2 class="role-card-h">Compliance</h2>
-              <p class="role-card-p">Audit-ready signals and KYC/AML workflows running in the background.</p>
+              <h2 class="role-card-h">Grow · Prospect intelligence</h2>
+              <p class="role-card-p">Score households against live signals, then deliver briefings your advisors can act on.</p>
               <div class="role-module-list">
-                {#each complianceFeatures as line}
+                {#each growFeatures as line}
                   <div class="role-module-row">
                     <span class="role-module-row-label">{line}</span>
                   </div>
                 {/each}
               </div>
               <span class="role-card-foot"
-                >Enter compliance <span class="role-card-foot-arrow" aria-hidden="true">→</span></span
+                >View pipeline <span class="role-card-foot-arrow" aria-hidden="true">→</span></span
               >
             </div>
           </button>
@@ -313,14 +307,14 @@
     <footer class="role-bottom-strip" aria-label="Footer">
       <div class="role-bottom-disclaimer">
         <p class="role-footer-copy">
-          Slate Private Wealth is a product demonstration. In production, your firm would connect identity, custody,
-          and policy. This build uses synthetic data only.
+          Wealthy is a product demonstration for Canadian wealth firms. In production, your firm connects
+          custodian feeds, CRM, and policy — with in-country data residency. This build uses synthetic data only.
         </p>
       </div>
       <p class="role-footer-util">
-        <span>Custodian-agnostic workflows</span>
+        <span>Custodian-agnostic overlay</span>
         <span class="role-footer-util-sep" aria-hidden="true">·</span>
-        <span>Advisor-led access model</span>
+        <span>No migration · no rip-and-replace</span>
       </p>
     </footer>
   </main>

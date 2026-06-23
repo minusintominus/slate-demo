@@ -1,6 +1,6 @@
-# Slate · Wealth OS — a guided tour
+# Wealthy · Wealth OS — a guided tour
 
-Slate is a prototype workspace for a **Relationship Manager (RM)** at a wealth advisory firm. An RM is the person at the bank or advisory shop who handles wealthy families end-to-end: knows their goals, signs them up for the right investments, monitors what they own, prepares for every meeting, and writes the proposals that get put in front of them.
+Wealthy is a prototype workspace for a **Relationship Manager (RM)** at a wealth advisory firm. An RM is the person at the bank or advisory shop who handles wealthy families end-to-end: knows their goals, signs them up for the right investments, monitors what they own, prepares for every meeting, and writes the proposals that get put in front of them.
 
 This README is written for someone who has never worked in wealth management. Each section first explains the **concepts** in plain English, then shows where they live in the UI so you can click around and see the ideas in action.
 
@@ -10,7 +10,7 @@ If you already know finance and want a code/UI walkthrough, jump to **[Stack not
 
 ## Table of contents
 
-1. [The world Slate lives in](#1-the-world-slate-lives-in)
+1. [The world Wealthy lives in](#1-the-world-slate-lives-in)
 2. [Onboarding: how a portfolio gets in](#2-onboarding-how-a-portfolio-gets-in)
 3. [The Household: looking at what the family owns](#3-the-household-looking-at-what-the-family-owns)
 4. [AI Insights: the three things to talk about](#4-ai-insights-the-three-things-to-talk-about)
@@ -21,7 +21,7 @@ If you already know finance and want a code/UI walkthrough, jump to **[Stack not
 
 ---
 
-## 1. The world Slate lives in
+## 1. The world Wealthy lives in
 
 ### The cast
 
@@ -71,17 +71,17 @@ Sections:
 - **Next meeting · Last meeting** — side-by-side cards. Next shows attendees, agenda, *Build prep deck* / *Reschedule* CTAs. Last shows the summary recap and follow-up close rate.
 - **Open follow-ups** — full table of commitments with owner, due date (with overdue countdown), priority dot, status tag.
 - **Upcoming · 30 days** — every dated obligation: deadlines, RFQ closes, deal closes, tax dates, observation dates, and personal events (Sofia's graduation).
-- **Family · Team & advisors** — multi-generational family panel + Slate team + external advisors (attorney, CPA, insurance).
+- **Family · Team & advisors** — multi-generational family panel + Wealthy team + external advisors (attorney, CPA, insurance).
 - **Recent contact · Portfolio news** — communication log + position-relevant headlines colored by impact.
 - **Action bar** — *Open thread · Log contact · Build prep deck*.
 
-This is the page that turns Slate from a portfolio viewer into the RM's actual workspace. The Marchetti family's Briefing surfaces: 1 overdue follow-up (Northwind brief due to attorney), 4 high-priority events this week, the May 19 review meeting with its agenda, and the AAPL exchange-fund analysis David Chen owes by May 15.
+This is the page that turns Wealthy from a portfolio viewer into the RM's actual workspace. The Marchetti family's Briefing surfaces: 1 overdue follow-up (Northwind brief due to attorney), 4 high-priority events this week, the May 19 review meeting with its agenda, and the AAPL exchange-fund analysis David Chen owes by May 15.
 
 ## 2. Onboarding: how a portfolio gets in
 
 **The problem:** the family's wealth is scattered across four custodians who each send their own PDF statement on their own schedule. Nobody has a single view.
 
-**Slate's pitch:** drop the PDFs, get a unified workspace.
+**Wealthy's pitch:** drop the PDFs, get a unified workspace.
 
 The demo simulates this in three screens:
 
@@ -166,7 +166,7 @@ Click any row in Holdings or any row in Top concentrations. Shows:
 
 `#insights`
 
-The whole point of an RM meeting is to *do* something — surface a problem, propose a fix. Slate watches the household and surfaces the most actionable items. The demo has three:
+The whole point of an RM meeting is to *do* something — surface a problem, propose a fix. Wealthy watches the household and surfaces the most actionable items. The demo has three:
 
 1. **Concentration · high priority.** AAPL is 14.8% of net worth, IPS caps it at 7%. There's $4.1M of unrealized long-term gain so a clean sale is tax-inefficient. **Three suggested actions:** use a *351 exchange fund* (defer cap gains 7 years and instantly diversify), donate low-basis lots to the family foundation (no tax on appreciated gifts), run a *10b5-1 dribble plan* (a pre-set selling schedule that's legally insulated from insider-trading concerns).
 2. **Tax · high priority.** $840k of *harvestable losses* in EM equity. Selling a position at a loss generates a deduction that offsets gains elsewhere — *tax-loss harvesting*. The trick is the **wash-sale rule**: if you re-buy the same security within 30 days, the loss is disallowed. The note says the wash-sale window is clean and recommends swapping into a similar-but-not-identical fund to maintain exposure.
@@ -227,7 +227,7 @@ These come up everywhere in the alts UI:
 
 ### A "fit score" for deals
 
-When new offerings hit the desk, the RM has to decide which to pitch. Slate scores each deal 0–100 across four dimensions, summing to the headline score:
+When new offerings hit the desk, the RM has to decide which to pitch. Wealthy scores each deal 0–100 across four dimensions, summing to the headline score:
 
 | Dimension | Out of | What it captures |
 | --- | --- | --- |
@@ -326,7 +326,7 @@ The procedure:
 1. RM defines the trade — underlier, notional, tenor, barrier, observation schedule. *(Trade ticket card.)*
 2. The system sends the spec to N issuers simultaneously. *(Multi-issuer RFQ tag at top: "10 issuers · 8 returned · 2 pending.")*
 3. Issuers reply with their indicative coupon and any term tweaks. *(Issuer responses table.)*
-4. Slate normalizes the responses so they're comparable apples-to-apples. *(Same column layout for every issuer.)*
+4. Wealthy normalizes the responses so they're comparable apples-to-apples. *(Same column layout for every issuer.)*
 5. RM picks the winner — usually best coupon, but sometimes best protection if the family is more risk-averse. *(★ winner tags identify "best coupon" and "best protection" — they can be different issuers.)*
 6. Execute. *(Execute with JPM button.)*
 
@@ -422,7 +422,7 @@ By the end of this tour, you've seen every concept above acted out on the demo's
 For the engineer who's going to extend this:
 
 - **Static SPA, no build step.** Open `index.html`. Babel-standalone transpiles the JSX in-browser.
-- **Globals on `window.Slate`.** Each file attaches its exports there: `Slate.Charts`, `Slate.Screens`, `Slate.AltsStructured`, `Slate.Intake`, `Slate.Shell`, `Slate.analytics`, plus all data fixtures.
+- **Globals on `window.Wealthy`.** Each file attaches its exports there: `Wealthy.Charts`, `Wealthy.Screens`, `Wealthy.AltsStructured`, `Wealthy.Intake`, `Wealthy.Shell`, `Wealthy.analytics`, plus all data fixtures.
 - **Hash routing.** `#upload`, `#parsing`, `#review`, `#household`, `#household?holdings`, `#household/AAPL`, `#alts`, `#structured`, `#insights`, `#insights/i1`. Owned by `index.html`.
 - **Persistence:** `localStorage` keys `slate-theme`, `slate-filter`, `slate-loaded`.
 

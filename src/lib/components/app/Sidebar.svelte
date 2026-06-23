@@ -39,10 +39,10 @@
     { id: 'fx', label: 'FX', icon: Icons.fx, disabled: true }
   ];
 
-  const lockupLight = `${base}/brand/slate-lockup-light.png?v=2`;
-  const lockupDark = `${base}/brand/slate-lockup-dark.png?v=2`;
+  const lockupLight = `${base}/brand/wealthy-lockup-light.svg?v=1`;
+  const lockupDark = `${base}/brand/wealthy-lockup-dark.svg?v=1`;
   const poweredBySrc = $derived(
-    `${base}/brand/powered-by-slate-${theme === 'dark' ? 'dark' : 'light'}.png?v=1`
+    `${base}/brand/powered-by-wealthy-${theme === 'dark' ? 'dark' : 'light'}.svg?v=1`
   );
 
   const handleNav = (id) => {
@@ -57,7 +57,7 @@
 <aside class="sidebar" class:mobile-open={mobileOpen}>
   <div class="sidebar-top-row">
     <div class="brand">
-      <div class="brand-lockup-wrap" aria-label="Slate Private Wealth">
+      <div class="brand-lockup-wrap" aria-label="Wealthy">
         {#if theme === 'dark'}
           <img class="brand-lockup-img" src={lockupDark} alt="" width="286" height="72" decoding="async" />
         {:else}
@@ -140,8 +140,8 @@
         <span>Download report</span>
       </button>
     </div>
-    <a class="powered-by-img-wrap" href="https://viaslate.com" target="_blank" rel="noopener noreferrer">
-      <img class="powered-by-img" src={poweredBySrc} alt="Powered by Slate" decoding="async" />
+    <a class="powered-by-img-wrap" href="https://usewealthy.com" target="_blank" rel="noopener noreferrer">
+      <img class="powered-by-img" src={poweredBySrc} alt="Powered by Wealthy" decoding="async" />
     </a>
   </div>
 </aside>
