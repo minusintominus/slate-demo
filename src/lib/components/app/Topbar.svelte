@@ -20,8 +20,8 @@
     onToggleMobileNav = () => {}
   } = $props();
 
-  const lockupLight = `${base}/brand/slate-lockup-light.png?v=2`;
-  const lockupDark = `${base}/brand/slate-lockup-dark.png?v=2`;
+  const lockupLight = `${base}/brand/wealthy-lockup-light.svg?v=2`;
+  const lockupDark = `${base}/brand/wealthy-lockup-dark.svg?v=2`;
 
   const shortCrumbs = $derived(crumbs.length > 3 ? [crumbs[0], '...', crumbs[crumbs.length - 1]] : crumbs);
 
@@ -149,7 +149,7 @@
 </script>
 
 <div class:meet-mode={viewMode === 'meet'} class="topbar">
-  <button type="button" class="topbar-brand" onclick={() => navigate('overview')} aria-label="Slate Private Wealth — Overview">
+  <button type="button" class="topbar-brand" onclick={() => navigate('overview')} aria-label="Wealthy — Overview">
     <span class="topbar-lockup-wrap">
       {#if theme === 'dark'}
         <img class="topbar-lockup-img" src={lockupDark} alt="" width="264" height="68" decoding="async" />

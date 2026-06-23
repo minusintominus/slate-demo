@@ -10,7 +10,7 @@
     <div class="head">
       <div>
         <div class="eyebrow">Demo environment</div>
-        <h2>This is a demonstration of Slate.</h2>
+        <h2>This is a demonstration of Wealthy.</h2>
         <p class="sub">Read these notices before clicking around — they apply to every page in this build.</p>
       </div>
       <button type="button" class="close-btn" onclick={onClose} aria-label="Close">{@html Icons.close}</button>
@@ -20,13 +20,13 @@
       <section class="row">
         <div class="row-label">Software vs. data</div>
         <p>
-          Slate is a technology provider; this environment exists only to demonstrate the software. Wealth-management firms that license Slate operate it in their own infrastructure — every household, account, holding, follow-up, RFQ, and forecast shown here is synthetic. In a production deployment, the licensee firm hosts and controls all client data; Slate does not store, process, transmit, or have visibility into it.
+          Wealthy is a technology provider; this environment exists only to demonstrate the software. Wealth-management firms that license Wealthy operate it in their own infrastructure — every household, account, holding, follow-up, RFQ, and forecast shown here is synthetic. In a production deployment, the licensee firm hosts and controls all client data; Wealthy does not store, process, transmit, or have visibility into it.
         </p>
       </section>
       <section class="row">
         <div class="row-label">No warranty</div>
         <p>
-          Slate makes no representations or warranties about the accuracy, completeness, suitability, security, or confidentiality of any data, calculation, model output, or workflow shown. Performance lines, cashflow forecasts, parser confidence figures, and benchmark comparisons are illustrative only.
+          Wealthy makes no representations or warranties about the accuracy, completeness, suitability, security, or confidentiality of any data, calculation, model output, or workflow shown. Performance lines, cashflow forecasts, parser confidence figures, and benchmark comparisons are illustrative only.
         </p>
       </section>
       <section class="row">
@@ -50,7 +50,7 @@
       <section class="row">
         <div class="row-label">Regulated activity</div>
         <p>
-          Slate is not a registered investment adviser, broker-dealer, custodian, or other regulated financial institution in any jurisdiction. The workflows depicted (RFQs, onboarding, alternative-investment subscriptions, performance reporting, etc.) are how a licensee firm's authorised personnel would use the software — not activity Slate itself performs.
+          Wealthy is not a registered investment adviser, broker-dealer, custodian, or other regulated financial institution in any jurisdiction. The workflows depicted (RFQs, onboarding, alternative-investment subscriptions, performance reporting, etc.) are how a licensee firm's authorised personnel would use the software — not activity Wealthy itself performs.
         </p>
       </section>
       <section class="row">
@@ -62,7 +62,7 @@
       <section class="row">
         <div class="row-label">Trademarks</div>
         <p>
-          Custodian names, dealer names, fund sponsors, ticker symbols, indices, and benchmarks shown are used for illustration only. Their inclusion does not imply endorsement of, partnership with, sponsorship by, or any relationship between Slate and the named entities. All trademarks remain the property of their respective owners.
+          Custodian names, dealer names, fund sponsors, ticker symbols, indices, and benchmarks shown are used for illustration only. Their inclusion does not imply endorsement of, partnership with, sponsorship by, or any relationship between Wealthy and the named entities. All trademarks remain the property of their respective owners.
         </p>
       </section>
       <section class="row">

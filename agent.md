@@ -2,7 +2,7 @@
 
 ## Project
 
-Slate is a SvelteKit prototype for a Wealth Manager of Private Clients. The main experience is a calm WM workspace for business health, client roster, household context, insights, intake, and investment pages.
+Wealthy is a SvelteKit prototype for a Wealth Manager of Private Clients. The main experience is a calm WM workspace for business health, client roster, household context, insights, intake, and investment pages.
 
 Read `design.md` before making visual or product changes. It is the source of truth for tone, density, colors, typography, and interaction posture.
 

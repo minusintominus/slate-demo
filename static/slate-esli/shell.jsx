@@ -1,12 +1,12 @@
-// Slate — App Shell (sidebar, topbar, router, entity filter)
+// Wealthy — App Shell (sidebar, topbar, router, entity filter)
 
-const { Icons, fmt, ACCOUNTS } = window.Slate;
+const { Icons, fmt, ACCOUNTS } = window.Wealthy;
 const ReactDOM = window.ReactDOM;
-const BRAND = window.Slate.BRAND || {
-  lockupLight: '../brand/slate-lockup-light.png?v=2',
-  lockupDark: '../brand/slate-lockup-dark.png?v=2',
-  poweredByLight: '../brand/powered-by-slate-light.png?v=1',
-  poweredByDark: '../brand/powered-by-slate-dark.png?v=1',
+const BRAND = window.Wealthy.BRAND || {
+  lockupLight: '../brand/wealthy-lockup-light.svg?v=1',
+  lockupDark: '../brand/wealthy-lockup-dark.svg?v=1',
+  poweredByLight: '../brand/powered-by-wealthy-light.svg?v=1',
+  poweredByDark: '../brand/powered-by-wealthy-dark.svg?v=1',
   faviconLight: '../brand/favicon.png',
   faviconDark: '../brand/favicon-dark.png',
   appleTouchIcon: '../brand/apple-touch-icon.png',
@@ -21,8 +21,8 @@ const NAV = [
 
 
 function navActive(navId, route) {
-  const norm = (window.Slate.Book && window.Slate.Book.normalizeSlateRoute)
-    ? window.Slate.Book.normalizeSlateRoute(route)
+  const norm = (window.Wealthy.Book && window.Wealthy.Book.normalizeSlateRoute)
+    ? window.Wealthy.Book.normalizeSlateRoute(route)
     : String(route || '').replace(/^\/+/, '');
   const path = norm.split('?')[0];
   if (navId === 'compliance/inbox') {
@@ -43,7 +43,7 @@ function Brand() {
   return (
     <div className="brand">
       <div className="brand-logo-wrap">
-        <img className="brand-logo-img brand-lockup-light" src={BRAND.lockupLight} alt="Slate Private Wealth" width={286} height={72} decoding="async"/>
+        <img className="brand-logo-img brand-lockup-light" src={BRAND.lockupLight} alt="Wealthy" width={286} height={72} decoding="async"/>
         <img className="brand-logo-img brand-lockup-dark" src={BRAND.lockupDark} alt="" width={286} height={72} decoding="async" aria-hidden="true"/>
       </div>
     </div>
@@ -66,8 +66,8 @@ function Sidebar({ route, navigate, mobileOpen, onMobileClose, navItems, onChoos
   const showExperienceBlock = typeof onChooseExperience === 'function';
   const poweredBySrc =
     theme === 'dark'
-      ? (BRAND.poweredByDark || '../brand/powered-by-slate-dark.png?v=1')
-      : (BRAND.poweredByLight || '../brand/powered-by-slate-light.png?v=1');
+      ? (BRAND.poweredByDark || '../brand/powered-by-wealthy-dark.svg?v=1')
+      : (BRAND.poweredByLight || '../brand/powered-by-wealthy-light.svg?v=1');
 
   const renderNavLink = (n) => (
     <div
@@ -119,7 +119,7 @@ function Sidebar({ route, navigate, mobileOpen, onMobileClose, navItems, onChoos
               </button>
               <a
                 className="sidebar-powered-by"
-                href="https://viaslate.com"
+                href="https://usewealthy.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={close}
@@ -127,7 +127,7 @@ function Sidebar({ route, navigate, mobileOpen, onMobileClose, navItems, onChoos
                 <img
                   className="sidebar-powered-by-img"
                   src={poweredBySrc}
-                  alt="Powered by Slate"
+                  alt="Powered by Wealthy"
                   decoding="async"
                 />
               </a>
@@ -209,25 +209,25 @@ function topbarSearchRowMv(row) {
   if (!row) return 0;
   if (typeof row.displayAum === 'number') return row.displayAum;
   if (!row.demoFull && typeof row.aum === 'number') return row.aum;
-  const P = window.Slate.POSITIONS;
+  const P = window.Wealthy.POSITIONS;
   if (row.demoFull && Array.isArray(P)) return P.reduce((a, p) => a + (p.mv || 0), 0);
   return typeof row.aum === 'number' ? row.aum : 0;
 }
 
 function Topbar({ crumbs, onTheme, theme, onMobileMenu, navigate, profile, role }) {
   const prof = profile || { initials: 'CH', name: 'Christine Holloway', title: 'Relationship Manager' };
-  const Nav = window.Slate.Copy?.navigation;
+  const Nav = window.Wealthy.Copy?.navigation;
   const sc = (Nav && Nav.search) || {};
   const sg = (Nav && Nav.searchGroups) || { clients: 'Households', routes: 'Screens' };
-  const CLIENT_BOOK = window.Slate.CLIENT_BOOK || [];
-  const wmHouseholdLanding = window.Slate.Book && typeof window.Slate.Book.wmHouseholdLanding === 'function'
-    ? window.Slate.Book.wmHouseholdLanding
+  const CLIENT_BOOK = window.Wealthy.CLIENT_BOOK || [];
+  const wmHouseholdLanding = window.Wealthy.Book && typeof window.Wealthy.Book.wmHouseholdLanding === 'function'
+    ? window.Wealthy.Book.wmHouseholdLanding
     : id => `clients/${id}/pulse`;
   const [searchOpen, setSearchOpen] = React.useState(false);
   const [q, setQ] = React.useState('');
   const [disclaimerOpen, setDisclaimerOpen] = React.useState(false);
   const searchInputRef = React.useRef(null);
-  const DisclaimerModal = window.Slate.DisclaimerModal;
+  const DisclaimerModal = window.Wealthy.DisclaimerModal;
   const searchEnabled = role === 'wm' && typeof navigate === 'function';
   const showAvatarMenu = role === 'client' || role === 'compliance';
 
@@ -282,7 +282,7 @@ function Topbar({ crumbs, onTheme, theme, onMobileMenu, navigate, profile, role 
       <button type="button" className="btn ghost icon mobile-menu-btn" onClick={onMobileMenu} title="Menu" aria-label="Open menu">
         <span dangerouslySetInnerHTML={{ __html: Icons.menu }} />
       </button>
-      <a className="topbar-brand" href="#" onClick={(e) => { e.preventDefault(); navigate && navigate('dashboard'); }} role="link" tabIndex={0} aria-label="Slate Private Wealth · Home">
+      <a className="topbar-brand" href="#" onClick={(e) => { e.preventDefault(); navigate && navigate('dashboard'); }} role="link" tabIndex={0} aria-label="Wealthy · Home">
         <span className="topbar-brand-logo-wrap">
           <img className="topbar-brand-logo topbar-lockup-light" src={BRAND.lockupLight} alt="" width={264} height={68} decoding="async"/>
           <img className="topbar-brand-logo topbar-lockup-dark" src={BRAND.lockupDark} alt="" width={264} height={68} decoding="async" aria-hidden="true"/>
@@ -480,4 +480,4 @@ function FilterBar({ selected, setSelected }) {
   );
 }
 
-window.Slate.Shell = { Sidebar, Topbar, Brand, FilterBar };
+window.Wealthy.Shell = { Sidebar, Topbar, Brand, FilterBar };

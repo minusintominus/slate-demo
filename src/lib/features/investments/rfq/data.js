@@ -1,4 +1,4 @@
-// Slate · RFQ workflow shared data, helpers, and seed records.
+// Wealthy · RFQ workflow shared data, helpers, and seed records.
 
 import { CLIENT_BOOK } from '$lib/data/fixtures.js';
 

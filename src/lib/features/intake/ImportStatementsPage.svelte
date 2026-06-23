@@ -64,7 +64,7 @@
       <p class="text-ink2 mt-2 max-w-[680px]">Drop the custodian statement package, watch positions and exceptions get extracted, then confirm the workspace.</p>
     </div>
     {#if stage === 'review'}
-      <div class="meta" title="Slate's confidence that the parsed positions match the source statements.">
+      <div class="meta" title="Wealthy's confidence that the parsed positions match the source statements.">
         <span class="cf-label">Confidence</span>
         <span class="font-[var(--font-mono)] [font-feature-settings:'tnum'_on] text-2xl">94%</span>
         <span class="cf-label">{positions.length} positions · {money(positionsValue, { compact: true })}</span>
@@ -119,7 +119,7 @@
       <Card class="p-5">
         <div class="cf-label">Step 2</div>
         <div class="font-[var(--font-display)] mini-step-title">Parse</div>
-        <p class="text-ink2 text-sm mt-2">Slate extracts positions, reconciles custodians, and runs anomaly checks in seconds.</p>
+        <p class="text-ink2 text-sm mt-2">Wealthy extracts positions, reconciles custodians, and runs anomaly checks in seconds.</p>
       </Card>
       <Card class="p-5">
         <div class="cf-label">Step 3</div>

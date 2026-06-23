@@ -3,15 +3,12 @@ import { base } from '$app/paths';
 import { writable } from 'svelte/store';
 import { getMergedClientBook } from '$lib/domain/book.js';
 
-const brandFaviconHref = (themeVal) => {
-  const name = themeVal === 'dark' ? 'favicon-dark.png' : 'favicon.png';
-  return `${base}/brand/${name}?v=4`;
-};
+const brandFaviconHref = () => `${base}/favicon.svg?v=2`;
 
-const syncBrandFavicons = (themeVal) => {
+const syncBrandFavicons = () => {
   if (!browser) return;
-  const href = brandFaviconHref(themeVal);
-  for (const id of ['slate-favicon', 'slate-favicon-shortcut']) {
+  const href = brandFaviconHref();
+  for (const id of ['wealthy-favicon', 'wealthy-favicon-shortcut']) {
     const el = document.getElementById(id);
     if (el) el.setAttribute('href', href);
   }
@@ -35,7 +32,7 @@ export const setThemeValue = (next) => {
   if (!browser) return;
   document.body.dataset.theme = next;
   localStorage.setItem('slate-theme', next);
-  syncBrandFavicons(next);
+  syncBrandFavicons();
 };
 
 export const setSelectedAccounts = (next) => {

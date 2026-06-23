@@ -1,9 +1,9 @@
-// Root React tree — loaded last by boot.js after book.jsx registers window.Slate.Book.
+// Root React tree — loaded last by boot.js after book.jsx registers window.Wealthy.Book.
 
 try {
-  const { Shell, Intake, Screens, AltsStructured } = window.Slate;
-  const Book = window.Slate.Book;
-  const ClientStore = window.Slate.ClientStore;
+  const { Shell, Intake, Screens, AltsStructured } = window.Wealthy;
+  const Book = window.Wealthy.Book;
+  const ClientStore = window.Wealthy.ClientStore;
   const SlateRoute = window.SlateRoute || {
     read() {
       const h = location.hash || '';
@@ -48,7 +48,7 @@ try {
   });
 
   function resolveClientName(clientId) {
-    const row = window.Slate.CLIENT_BOOK.find(c => c.id === clientId);
+    const row = window.Wealthy.CLIENT_BOOK.find(c => c.id === clientId);
     if (row) return row.name;
     const c = ClientStore.get(clientId);
     return c ? c.name : clientId;
@@ -56,7 +56,7 @@ try {
 
   /** Top crumb for member portal — short household label (Marchetti), not product name. */
   function memberPortalRootCrumb() {
-    const id = window.Slate.HOUSEHOLD && window.Slate.HOUSEHOLD.id;
+    const id = window.Wealthy.HOUSEHOLD && window.Wealthy.HOUSEHOLD.id;
     if (!id || typeof id !== 'string') return 'Marchetti';
     return id.charAt(0).toUpperCase() + id.slice(1);
   }
@@ -70,7 +70,7 @@ try {
       return { error };
     }
     componentDidCatch(error, info) {
-      console.error('Slate render error', error, info);
+      console.error('Wealthy render error', error, info);
     }
     render() {
       if (this.state.error) {
@@ -167,7 +167,7 @@ try {
       localStorage.setItem('slate-theme', theme);
       const fav = document.getElementById('slate-favicon');
       const favShortcut = document.getElementById('slate-favicon-shortcut');
-      const B = window.Slate.BRAND;
+      const B = window.Wealthy.BRAND;
       if (!B) return;
       const path = (theme === 'dark' ? B.faviconDark : B.faviconLight) + '?v=4';
       let abs = path;
@@ -235,7 +235,7 @@ try {
           sessionStorage.removeItem('slate-intake-client-id');
           sessionStorage.removeItem('slate-intake-client-name');
           if (ClientStore.get(intakeId)) {
-            const mvSum = window.Slate.POSITIONS.reduce((a, p) => a + (p.mv || 0), 0);
+            const mvSum = window.Wealthy.POSITIONS.reduce((a, p) => a + (p.mv || 0), 0);
             ClientStore.update(intakeId, {
               portfolioIngested: true,
               demoFull: true,
@@ -313,50 +313,50 @@ try {
     const showAppChrome = !!role && displayRoute !== 'choose-role';
 
     let body = null;
-    let crumbs = ['Slate'];
+    let crumbs = ['Wealthy'];
 
     if (!role || displayRoute === 'choose-role') {
       body = <Book.RolePickerScreen onChoose={onRoleChosen} theme={theme} onTheme={() => setTheme(t => t === 'light' ? 'dark' : 'light')} />;
-      crumbs = ['Slate', 'Choose role'];
+      crumbs = ['Wealthy', 'Choose role'];
     }
     else if (displayRoute === 'start') {
       body = <Intake.WorkspaceStartScreen hasPortfolio={hasPortfolio} onOpenWorkspace={onOpenWorkspace} onGoToToday={onGoToToday} onSimulateIntake={() => { Book.clearSlateIntakeLandingPrefs(); SlateRoute.write('upload'); }}/>;
-      crumbs = ['Slate', 'Welcome'];
+      crumbs = ['Wealthy', 'Welcome'];
     }
-    else if (displayRoute === 'upload') { body = <Intake.UploadScreen onUpload={onUpload}/>; crumbs = ['Slate', 'Intake','Upload']; }
-    else if (displayRoute === 'parsing') { body = <Intake.ParsingScreen onDone={onParsed}/>; crumbs = ['Slate', 'Intake','Parsing']; }
-    else if (displayRoute === 'review') { body = <Intake.ReviewScreen onConfirm={onConfirm}/>; crumbs = ['Slate', 'Intake','Review']; }
+    else if (displayRoute === 'upload') { body = <Intake.UploadScreen onUpload={onUpload}/>; crumbs = ['Wealthy', 'Intake','Upload']; }
+    else if (displayRoute === 'parsing') { body = <Intake.ParsingScreen onDone={onParsed}/>; crumbs = ['Wealthy', 'Intake','Parsing']; }
+    else if (displayRoute === 'review') { body = <Intake.ReviewScreen onConfirm={onConfirm}/>; crumbs = ['Wealthy', 'Intake','Review']; }
     else if (pComp && pComp.kind === 'complianceList') {
       body = <Book.ComplianceHomeScreen navigate={navigate}/>;
-      crumbs = ['Slate', 'Compliance', 'KYC inbox'];
+      crumbs = ['Wealthy', 'Compliance', 'KYC inbox'];
     }
     else if (pComp && pComp.kind === 'complianceClients') {
       body = <Book.ComplianceClientsDirectoryScreen navigate={navigate}/>;
-      crumbs = ['Slate', 'Compliance', 'All clients'];
+      crumbs = ['Wealthy', 'Compliance', 'All clients'];
     }
     else if (pComp && pComp.kind === 'compliancePipeline') {
       body = <Book.CompliancePipelineScreen navigate={navigate}/>;
-      crumbs = ['Slate', 'Compliance', 'Pipeline'];
+      crumbs = ['Wealthy', 'Compliance', 'Pipeline'];
     }
     else if (pComp && pComp.kind === 'complianceExpiring') {
       body = <Book.ComplianceExpiringScreen navigate={navigate}/>;
-      crumbs = ['Slate', 'Compliance', 'Expiring IDs'];
+      crumbs = ['Wealthy', 'Compliance', 'Expiring IDs'];
     }
     else if (pComp && pComp.kind === 'complianceDocuments') {
       body = <Book.ComplianceDocumentsScreen navigate={navigate}/>;
-      crumbs = ['Slate', 'Compliance', 'Document register'];
+      crumbs = ['Wealthy', 'Compliance', 'Document register'];
     }
     else if (pComp && pComp.kind === 'complianceDetail') {
       body = <Book.ComplianceClientScreen clientId={pComp.clientId} navigate={navigate}/>;
-      crumbs = ['Slate', 'Compliance', resolveClientName(pComp.clientId)];
+      crumbs = ['Wealthy', 'Compliance', resolveClientName(pComp.clientId)];
     }
     else if (displayRoute === 'dashboard') {
       if (role === 'client') {
         body = <Book.ClientDashboardScreen navigate={navigate}/>;
-        crumbs = ['Slate', 'Dashboard'];
+        crumbs = ['Wealthy', 'Dashboard'];
       } else {
         body = <Book.DashboardScreen navigate={navigate}/>;
-        crumbs = ['Slate', 'Dashboard'];
+        crumbs = ['Wealthy', 'Dashboard'];
       }
     }
     else if (pc && pc.kind === 'bookInsights' && role === 'wm') {
@@ -370,15 +370,15 @@ try {
           useBookInsightRoutes
         />
       );
-      crumbs = ['Slate', 'AI Insights'];
+      crumbs = ['Wealthy', 'AI Insights'];
     }
     else if (pc && pc.kind === 'bookInsightDetail' && role === 'wm') {
       body = <Screens.InsightDetail id={pc.insightId} navigate={bookInsightNavigate} clientView={false} />;
-      crumbs = ['Slate', 'AI Insights', pc.insightId];
+      crumbs = ['Wealthy', 'AI Insights', pc.insightId];
     }
     else if (pc && pc.kind === 'list') {
       body = <Book.ClientListScreen navigate={navigate} hasBook/>;
-      crumbs = ['Slate', 'Clients'];
+      crumbs = ['Wealthy', 'Clients'];
     }
     else if (pc && pc.kind === 'workspace' && workspaceAllowed) {
       body = (
@@ -394,43 +394,43 @@ try {
       );
       crumbs =
         role === 'client'
-          ? ['Slate', TAB_LABELS[pc.workspaceTab ?? pc.tab] || (pc.workspaceTab ?? pc.tab)]
+          ? ['Wealthy', TAB_LABELS[pc.workspaceTab ?? pc.tab] || (pc.workspaceTab ?? pc.tab)]
           : role === 'wm'
-            ? ['Slate', resolveClientName(pc.clientId)]
-            : ['Slate', resolveClientName(pc.clientId), TAB_LABELS[pc.workspaceTab ?? pc.tab] || (pc.workspaceTab ?? pc.tab)];
+            ? ['Wealthy', resolveClientName(pc.clientId)]
+            : ['Wealthy', resolveClientName(pc.clientId), TAB_LABELS[pc.workspaceTab ?? pc.tab] || (pc.workspaceTab ?? pc.tab)];
     }
     else if (pc && pc.kind === 'holding' && clientDeepAllowed) {
       body = <Screens.HoldingDetail symbol={pc.symbol} navigate={clientNav(pc.clientId)} holdingBackPath={`clients/${pc.clientId}/portfolio?sub=holdings`}/>;
       crumbs = role === 'client'
-        ? ['Slate', 'Holdings', decodeURIComponent(pc.symbol)]
-        : ['Slate', resolveClientName(pc.clientId), 'Holdings', decodeURIComponent(pc.symbol)];
+        ? ['Wealthy', 'Holdings', decodeURIComponent(pc.symbol)]
+        : ['Wealthy', resolveClientName(pc.clientId), 'Holdings', decodeURIComponent(pc.symbol)];
     }
     else if (pc && pc.kind === 'insightDetail' && clientDeepAllowed) {
       body = <Screens.InsightDetail id={pc.insightId} navigate={clientNav(pc.clientId)} clientView={role === 'client'} />;
       crumbs = role === 'client'
-        ? ['Slate', 'Insights', pc.insightId]
-        : ['Slate', resolveClientName(pc.clientId), 'Insights', pc.insightId];
+        ? ['Wealthy', 'Insights', pc.insightId]
+        : ['Wealthy', resolveClientName(pc.clientId), 'Insights', pc.insightId];
     }
     else if (displayPath === 'product-builder') {
       if (role !== 'wm') {
-        crumbs = ['Slate', 'Dashboard'];
+        crumbs = ['Wealthy', 'Dashboard'];
       } else {
-        const Pb = window.Slate.Copy?.productBuilder;
+        const Pb = window.Wealthy.Copy?.productBuilder;
         body = <Book.ProductBuilderScreen navigate={navigate} />;
-        crumbs = ['Slate', (Pb && Pb.breadcrumb) || 'Product builder'];
+        crumbs = ['Wealthy', (Pb && Pb.breadcrumb) || 'Product builder'];
       }
     }
     else if (displayRoute === 'structured') {
       body = <AltsStructured.StructuredScreen navigate={navigate}/>;
-      crumbs = ['Slate', 'Structured products'];
+      crumbs = ['Wealthy', 'Structured products'];
     }
     else if (displayPath === 'alts-global') {
       if (role === 'wm') {
         body = <Book.AltsBookGlobalScreen navigate={navigate} />;
-        crumbs = ['Slate', 'Alternatives · book'];
+        crumbs = ['Wealthy', 'Alternatives · book'];
       } else {
         body = <Book.DashboardScreen navigate={navigate} />;
-        crumbs = ['Slate', 'Dashboard'];
+        crumbs = ['Wealthy', 'Dashboard'];
       }
     }
     else {
@@ -438,14 +438,14 @@ try {
         body = <Book.ClientDashboardScreen navigate={navigate}/>;
       } else if (role === 'compliance') {
         body = <Book.ComplianceHomeScreen navigate={navigate}/>;
-        crumbs = ['Slate', 'Compliance', 'KYC inbox'];
+        crumbs = ['Wealthy', 'Compliance', 'KYC inbox'];
       } else {
         body = <Book.DashboardScreen navigate={navigate}/>;
       }
-      crumbs = ['Slate', 'Dashboard'];
+      crumbs = ['Wealthy', 'Dashboard'];
     }
 
-    if (role === 'client' && Array.isArray(crumbs) && crumbs.length > 0 && crumbs[0] === 'Slate') {
+    if (role === 'client' && Array.isArray(crumbs) && crumbs.length > 0 && crumbs[0] === 'Wealthy') {
       crumbs = [memberPortalRootCrumb(), ...crumbs.slice(1)];
     }
 
@@ -481,7 +481,7 @@ try {
     ReactDOM.createRoot(rootEl).render(<App/>);
   }
 } catch (err) {
-  console.error('Slate boot error', err);
+  console.error('Wealthy boot error', err);
   const el = document.getElementById('root');
-  if (el) el.innerHTML = '<p style="padding:24px;font-family:system-ui,sans-serif;max-width:42em;line-height:1.5"><strong>Slate failed to start.</strong> ' + String(err && err.message ? err.message : err) + '</p><p style="padding:0 24px 24px;font-size:13px;color:#666">See the browser console for the full stack trace.</p>';
+  if (el) el.innerHTML = '<p style="padding:24px;font-family:system-ui,sans-serif;max-width:42em;line-height:1.5"><strong>Wealthy failed to start.</strong> ' + String(err && err.message ? err.message : err) + '</p><p style="padding:0 24px 24px;font-size:13px;color:#666">See the browser console for the full stack trace.</p>';
 }

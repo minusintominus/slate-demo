@@ -1,5 +1,5 @@
 /**
- * Loads Slate JSX in dependency order inside one compile unit:
+ * Loads Wealthy JSX in dependency order inside one compile unit:
  * each module runs in an IIFE (no top-level const collisions), then one Babel.transform + one eval.
  * Fewer moving parts than seven separate evals; classic JSX runtime avoids react/jsx-runtime issues.
  */
@@ -45,7 +45,7 @@
 
   async function run() {
     showHtml(
-      '<p style="padding:24px;font-family:system-ui,sans-serif;color:#444">Loading Slate… <span style="font-size:13px;color:#888">(fetching and compiling; first open can take a few seconds)</span></p>'
+      '<p style="padding:24px;font-family:system-ui,sans-serif;color:#444">Loading Wealthy… <span style="font-size:13px;color:#888">(fetching and compiling; first open can take a few seconds)</span></p>'
     );
     try {
       var chunks = [];
@@ -73,9 +73,9 @@
       (0, eval)(out);
       window.__SLATE_BOOT_OK = true;
     } catch (err) {
-      console.error('Slate boot error', err);
+      console.error('Wealthy boot error', err);
       showHtml(
-        '<p style="padding:24px;font-family:system-ui,sans-serif;max-width:42em;line-height:1.5"><strong>Slate failed to load.</strong> ' +
+        '<p style="padding:24px;font-family:system-ui,sans-serif;max-width:42em;line-height:1.5"><strong>Wealthy failed to load.</strong> ' +
           String(err && err.message ? err.message : err) +
           '</p><p style="padding:0 24px 24px;font-size:13px;color:#666">Open DevTools → Console for the stack trace. Typical fixes: run from the project folder with <code>python3 -m http.server</code>; confirm <code>vendor/</code> exists; hard-refresh (clear cache).</p>'
       );

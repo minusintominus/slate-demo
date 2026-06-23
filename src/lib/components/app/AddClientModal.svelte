@@ -62,7 +62,7 @@
           <input type="radio" name="onboard-mode" value="email" bind:group={mode} />
           <div class="option-body">
             <div class="option-title">Email an onboarding form</div>
-            <div class="option-sub">Slate sends a secure form. The client fills KYC, contacts, and statement uploads. Returns ready-to-review.</div>
+            <div class="option-sub">Wealthy sends a secure form. The client fills KYC, contacts, and statement uploads. Returns ready-to-review.</div>
           </div>
         </label>
         <label class="option disabled" aria-disabled="true">

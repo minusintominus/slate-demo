@@ -1,4 +1,4 @@
-// Slate — shared icons, helpers, mock data
+// Wealthy — shared icons, helpers, mock data
 // Used by demo HTML. The Next.js handoff has these as TS modules in src/lib.
 (function () {
 
@@ -68,49 +68,68 @@ const fmtShortDateFull = (d) => {
   }
 };
 
-window.Slate = window.Slate || {};
-window.Slate.Icons = Icons;
-window.Slate.fmt = { money: fmtMoney, pct: fmtPct, num: fmtNum, bps: fmtBps, relDays: fmtRelDays, shortDateFull: fmtShortDateFull };
+window.Wealthy = window.Wealthy || {};
+window.Wealthy.Icons = Icons;
+window.Wealthy.fmt = { money: fmtMoney, pct: fmtPct, num: fmtNum, bps: fmtBps, relDays: fmtRelDays, shortDateFull: fmtShortDateFull };
 /** Paths relative to index.html */
 /**
- * Paths relative to this SPA's index.html (`…/slate-esli/index.html`) so brand
+ * Paths relative to this SPA's index.html (`…/portal/index.html`) so brand
  * assets resolve on the same host as the Kit app (../brand → site root /brand).
  */
-window.Slate.BRAND = {
-  lockupLight: '../brand/slate-lockup-light.png?v=2',
-  lockupDark: '../brand/slate-lockup-dark.png?v=2',
-  poweredByLight: '../brand/powered-by-slate-light.png?v=1',
-  poweredByDark: '../brand/powered-by-slate-dark.png?v=1',
-  faviconLight: '../brand/favicon.png',
-  faviconDark: '../brand/favicon-dark.png',
-  appleTouchIcon: '../brand/apple-touch-icon.png',
+window.Wealthy.BRAND = {
+  lockupLight: '../brand/wealthy-lockup-light.svg?v=2',
+  lockupDark: '../brand/wealthy-lockup-dark.svg?v=2',
+  poweredByLight: '../brand/powered-by-wealthy-light.svg?v=2',
+  poweredByDark: '../brand/powered-by-wealthy-dark.svg?v=2',
+  faviconLight: '../brand/favicon.ico',
+  faviconDark: '../brand/favicon.ico',
+  appleTouchIcon: '../brand/apple-touch-icon.png?v=2',
 };
 
 /**
- * Path-based URLs for http(s) (e.g. /insights, /clients/marchetti/pulse). Legacy #hash
- * bookmarks are migrated once. For file:// opens, routing stays on the hash so the
- * demo works without a dev server.
+ * Path-based URLs under the portal mount (e.g. …/portal/dashboard, …/portal/clients/…).
+ * Legacy #hash bookmarks are migrated once to the path. For file:// opens, routing
+ * stays on the hash so the demo works without a dev server.
  */
 window.SlateRoute = (function () {
   function isFile() {
     return typeof location !== 'undefined' && location.protocol === 'file:';
   }
-  /** Raw route string without leading # or / — same shape the app used with hash routing. */
+  /** Pathname prefix of this SPA: `/org/portal` (no trailing slash). */
+  function mountPrefix() {
+    if (typeof location === 'undefined') return null;
+    var p = decodeURI(location.pathname || '/');
+    var m = p.match(/^(.*?\/portal)(?=\/|$)/i);
+    return m ? m[1] : null;
+  }
+  /** Internal route + query (e.g. `dashboard`, `clients/marchetti/pulse?drawer=x`). */
   function read() {
     if (isFile()) {
       var hf = location.hash || '';
       return hf.length > 1 ? hf.slice(1).replace(/^\/+/, '') : '';
     }
+    var mount = mountPrefix();
     if (location.hash && location.hash.length > 1) {
       var leg = location.hash.slice(1).replace(/^\/+/, '');
-      var qix = leg.indexOf('?');
-      var pOnly = qix >= 0 ? leg.slice(0, qix) : leg;
-      var search = qix >= 0 ? leg.slice(qix) : '';
-      history.replaceState(null, '', '/' + pOnly + search);
+      var hq = leg.indexOf('?');
+      var pOnly = hq >= 0 ? leg.slice(0, hq) : leg;
+      var hSearch = hq >= 0 ? leg.slice(hq) : '';
+      var target = mount ? mount + '/' + pOnly + hSearch : '/' + pOnly + hSearch;
+      history.replaceState(null, '', target);
     }
-    var path = (location.pathname || '/').replace(/^\/+/, '');
-    if (path === '' || path === 'index.html') return '';
-    return path + (location.search || '');
+    if (!mount) {
+      var full = (location.pathname || '/').replace(/^\/+/, '');
+      if (full === '' || full === 'index.html') return (location.search || '').replace(/^\?/, '');
+      return full.replace(/^\/+/, '') + (location.search || '');
+    }
+    var pn = decodeURI(location.pathname || '/');
+    var tail = pn.length >= mount.length ? pn.slice(mount.length).replace(/^\/+/, '') : '';
+    if (tail === 'index.html' || tail === '') {
+      return '';
+    }
+    var qs = location.search || '';
+    if (qs && tail.indexOf('?') < 0) return tail + qs;
+    return tail;
   }
   function write(route, replace) {
     var r = String(route || '').replace(/^#+/, '').replace(/^\/+/, '');
@@ -124,12 +143,18 @@ window.SlateRoute = (function () {
     var qix = r.indexOf('?');
     var pathOnly = qix >= 0 ? r.slice(0, qix) : r;
     var search = qix >= 0 ? r.slice(qix) : '';
-    var href = '/' + pathOnly + search;
+    var mount = mountPrefix();
+    var href;
+    if (mount) {
+      href = mount + '/' + pathOnly + search;
+    } else {
+      href = '/' + pathOnly + search;
+    }
     if (replace) history.replaceState(null, '', href);
     else history.pushState(null, '', href);
     window.dispatchEvent(new Event('slate-route'));
   }
-  return { read, write, isFile };
+  return { read, write, isFile, mountPrefix };
 })();
 
 })();

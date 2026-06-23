@@ -1,4 +1,4 @@
-// Slate — mock data fixture.
+// Wealthy — mock data fixture.
 
 const POSITIONS = [
   // Schwab Joint Brokerage
@@ -283,7 +283,7 @@ const HOUSEHOLD_BRIEFING = {
   nextMeeting: {
     date:'2026-05-19', time:'10:00 ET',
     type:'Family review · 1:1',
-    location:'Slate offices · 5th Ave',
+    location:'Wealthy offices · 5th Ave',
     attendees:['Marco Marchetti','Giulia Marchetti','Christine Holloway','David Chen'],
     agenda:[
       'Alts pacing plan signoff ($15M / 4 commitments)',

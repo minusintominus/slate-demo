@@ -1,24 +1,24 @@
-// Slate — Book-level Dashboard, client directory, per-client workspace shell.
+// Wealthy — Book-level Dashboard, client directory, per-client workspace shell.
 
 const {
   Icons, fmt, POSITIONS, ACCOUNTS, HOUSEHOLD, HOUSEHOLD_BRIEFING, STATEMENTS, INSIGHTS,
   BOOK_SUMMARY, BOOK_RM_TARGETS, BOOK_PIPELINE_COUNTS, CLIENT_BOOK: slateClientBook, MARKET_CALENDAR,
   SP_RFQ, SP_QUOTES, ALT_STRATEGY_MIX,
-} = window.Slate;
-const BRAND = window.Slate.BRAND || {
-  lockupLight: '../brand/slate-lockup-light.png?v=2',
-  lockupDark: '../brand/slate-lockup-dark.png?v=2',
+} = window.Wealthy;
+const BRAND = window.Wealthy.BRAND || {
+  lockupLight: '../brand/wealthy-lockup-light.svg?v=1',
+  lockupDark: '../brand/wealthy-lockup-dark.svg?v=1',
   faviconLight: '../brand/favicon.png',
   faviconDark: '../brand/favicon-dark.png',
   appleTouchIcon: '../brand/apple-touch-icon.png',
 };
-const Charts = window.Slate.Charts;
-const { HouseholdScreen, InsightsScreen, HoldingDetail } = window.Slate.Screens;
-const AltsExports = window.Slate.AltsStructured || {};
+const Charts = window.Wealthy.Charts;
+const { HouseholdScreen, InsightsScreen, HoldingDetail } = window.Wealthy.Screens;
+const AltsExports = window.Wealthy.AltsStructured || {};
 const { AltsScreen, StructuredScreen, WmAltsStructuredUnifiedDesk } = AltsExports;
-const { FilterBar } = window.Slate.Shell;
+const { FilterBar } = window.Wealthy.Shell;
 
-const SLATE_DEMO_ROLE_KEY = 'slate-demo-role';
+const SLATE_DEMO_ROLE_KEY = 'wealthy-demo-role';
 const COMPLIANCE_DOC_STATE_KEY = 'slate-compliance-doc-state';
 const COMPLIANCE_INJECTED_DOCS_KEY = 'slate-compliance-injected-docs';
 
@@ -100,7 +100,7 @@ function guardRouteForRole(role, route) {
 
 /** KYC / identity artefacts for sidebar counts and portal Documents tab (member household). */
 function getMarchettiKycDocs() {
-  const COMPLIANCE_KYC = window.Slate.COMPLIANCE_KYC || { clients: [] };
+  const COMPLIANCE_KYC = window.Wealthy.COMPLIANCE_KYC || { clients: [] };
   const c = COMPLIANCE_KYC.clients.find(x => x.id === 'marchetti');
   return c && Array.isArray(c.docs) ? c.docs : [];
 }
@@ -169,7 +169,7 @@ function illustrativeNnmSplit(netNewMoney, newHh, totalHouseholds) {
 }
 
 function getSidebarNavForRole(role) {
-  const { Icons } = window.Slate;
+  const { Icons } = window.Wealthy;
   if (role === 'wm') {
     return {
       grouped: true,
@@ -202,7 +202,7 @@ function getSidebarNavForRole(role) {
     const stmtCount = STATEMENTS.length;
     const kycCount = getMarchettiKycDocs().length;
     const docCount = stmtCount + kycCount;
-    const altDealCount = window.Slate && Array.isArray(window.Slate.ALT_DEALS) ? window.Slate.ALT_DEALS.length : 0;
+    const altDealCount = window.Wealthy && Array.isArray(window.Wealthy.ALT_DEALS) ? window.Wealthy.ALT_DEALS.length : 0;
     return {
       grouped: true,
       sections: [
@@ -720,11 +720,11 @@ function shortHouseholdLabel(name) {
  * @returns {{ items: { score: number, text: string, hash: string }[] }}
  */
 function buildBookDashboardAlerts() {
-  const CopyRoot = window.Slate.Copy;
+  const CopyRoot = window.Wealthy.Copy;
   const wmA = CopyRoot && CopyRoot.wmAlerts;
   const rows = slateClientBook;
   const cal = MARKET_CALENDAR || [];
-  const COMPLIANCE_KYC = window.Slate.COMPLIANCE_KYC || { clients: [] };
+  const COMPLIANCE_KYC = window.Wealthy.COMPLIANCE_KYC || { clients: [] };
   const candidates = [];
   const overdue = new Set();
 
@@ -791,7 +791,7 @@ function buildBookDashboardAlerts() {
 }
 
 function WmDashAlertStrip({ navigate }) {
-  const CopyRoot = window.Slate.Copy;
+  const CopyRoot = window.Wealthy.Copy;
   const alertCopy = CopyRoot && CopyRoot.dashboard && CopyRoot.dashboard.alertStrip;
   const { items } = buildBookDashboardAlerts();
   if (!items.length) return null;
@@ -842,7 +842,7 @@ function topHouseholdBars(mergedRows, max = 5) {
 }
 
 function DemoTourStrip({ navigate, variant = 'wm', className = '', stripLabel, onMessageChristine }) {
-  const Nav = window.Slate.Copy && window.Slate.Copy.navigation;
+  const Nav = window.Wealthy.Copy && window.Wealthy.Copy.navigation;
   const baseWmItems =
     Nav && Nav.commandJumps ? [...Nav.commandJumps].slice(0, 7) : [
       { label: 'Client directory', hash: 'clients' },
@@ -993,7 +993,7 @@ function RolePickerScreen({ onChoose, theme, onTheme }) {
         </div>
       ) : null}
       <div className="role-picker-hero">
-        <div className="role-picker-brand" role="img" aria-label="Slate Private Wealth">
+        <div className="role-picker-brand" role="img" aria-label="Wealthy">
           <img className="role-picker-lockup role-picker-lockup-light" src={BRAND.lockupLight} alt="" width={300} height={75} decoding="async"/>
           <img className="role-picker-lockup role-picker-lockup-dark" src={BRAND.lockupDark} alt="" width={300} height={75} decoding="async" aria-hidden="true"/>
         </div>
@@ -1076,7 +1076,7 @@ const ASK_SLATE_CHIP_QUESTIONS = [
   'When is my next review with the team?',
 ];
 
-/** Tier A: deterministic answers over Slate fixtures (demo). */
+/** Tier A: deterministic answers over Wealthy fixtures (demo). */
 function buildClientAskSlateSnapshot({
   POSITIONS, ACCOUNTS, HOUSEHOLD, INSIGHTS, HOUSEHOLD_BRIEFING,
 }, marchettiRow, activeAlerts, chartExtras) {
@@ -1967,7 +1967,7 @@ function complianceKycStatusLabel(c, pending) {
 }
 
 function ComplianceHomeScreen({ navigate }) {
-  const COMPLIANCE_KYC = window.Slate.COMPLIANCE_KYC || { clients: [] };
+  const COMPLIANCE_KYC = window.Wealthy.COMPLIANCE_KYC || { clients: [] };
   const overrides = loadComplianceDocOverrides();
   const injected = loadInjectedComplianceDocs();
   const rows = COMPLIANCE_KYC.clients.map(c => {
@@ -2022,7 +2022,7 @@ function ComplianceHomeScreen({ navigate }) {
 }
 
 function ComplianceClientsDirectoryScreen({ navigate }) {
-  const COMPLIANCE_KYC = window.Slate.COMPLIANCE_KYC || { clients: [] };
+  const COMPLIANCE_KYC = window.Wealthy.COMPLIANCE_KYC || { clients: [] };
   const overrides = loadComplianceDocOverrides();
   const injected = loadInjectedComplianceDocs();
   const rows = COMPLIANCE_KYC.clients.map(c => {
@@ -2073,7 +2073,7 @@ function ComplianceClientsDirectoryScreen({ navigate }) {
 }
 
 function CompliancePipelineScreen({ navigate }) {
-  const COMPLIANCE_KYC = window.Slate.COMPLIANCE_KYC || { clients: [] };
+  const COMPLIANCE_KYC = window.Wealthy.COMPLIANCE_KYC || { clients: [] };
   const overrides = loadComplianceDocOverrides();
   const injected = loadInjectedComplianceDocs();
   const rows = COMPLIANCE_KYC.clients
@@ -2126,7 +2126,7 @@ function CompliancePipelineScreen({ navigate }) {
 }
 
 function ComplianceExpiringScreen({ navigate }) {
-  const COMPLIANCE_KYC = window.Slate.COMPLIANCE_KYC || { clients: [] };
+  const COMPLIANCE_KYC = window.Wealthy.COMPLIANCE_KYC || { clients: [] };
   const overrides = loadComplianceDocOverrides();
   const injected = loadInjectedComplianceDocs();
   const rows = [];
@@ -2180,7 +2180,7 @@ function ComplianceExpiringScreen({ navigate }) {
 
 function ComplianceDocumentsScreen({ navigate }) {
   const [statusFilter, setStatusFilter] = React.useState('all');
-  const COMPLIANCE_KYC = window.Slate.COMPLIANCE_KYC || { clients: [] };
+  const COMPLIANCE_KYC = window.Wealthy.COMPLIANCE_KYC || { clients: [] };
   const overrides = loadComplianceDocOverrides();
   const injected = loadInjectedComplianceDocs();
   const flat = [];
@@ -2247,7 +2247,7 @@ function ComplianceDocumentsScreen({ navigate }) {
 }
 
 function ComplianceClientScreen({ clientId, navigate }) {
-  const COMPLIANCE_KYC = window.Slate.COMPLIANCE_KYC || { clients: [] };
+  const COMPLIANCE_KYC = window.Wealthy.COMPLIANCE_KYC || { clients: [] };
   const client = COMPLIANCE_KYC.clients.find(c => c.id === clientId);
   const [overrides, setOverrides] = React.useState(() => loadComplianceDocOverrides());
   const [injectedMap, setInjectedMap] = React.useState(() => loadInjectedComplianceDocs());
@@ -2455,7 +2455,7 @@ const CLIENT_WORKSPACE_H1 = {
 };
 
 function getWorkspaceCopy() {
-  return (window.Slate.Copy && window.Slate.Copy.workspace) || {};
+  return (window.Wealthy.Copy && window.Wealthy.Copy.workspace) || {};
 }
 
 function workspaceTabLabel(tabId) {
@@ -2522,13 +2522,13 @@ function fmtShort(d) {
 }
 
 function getMergedClientBook() {
-  const Store = window.Slate.ClientStore;
+  const Store = window.Wealthy.ClientStore;
   const custom = Store ? Store.list() : [];
   return [...custom, ...slateClientBook];
 }
 
 function resolveBookRow(clientId) {
-  const Store = window.Slate.ClientStore;
+  const Store = window.Wealthy.ClientStore;
   if (Store) {
     const c = Store.get(clientId);
     if (c) return c;
@@ -2713,7 +2713,7 @@ function AddClientModal({ open, onClose, onComplete }) {
       notes: notes.trim(),
       docs,
     };
-    const Store = window.Slate.ClientStore;
+    const Store = window.Wealthy.ClientStore;
     const rec = Store ? Store.addClient(payload) : null;
     onComplete && onComplete(rec || payload);
     onClose();
@@ -2836,7 +2836,7 @@ function AddClientModal({ open, onClose, onComplete }) {
 
 function DashboardScreen({ navigate }) {
   const [addClientOpen, setAddClientOpen] = React.useState(false);
-  const [customN, setCustomN] = React.useState(() => (window.Slate.ClientStore ? window.Slate.ClientStore.list().length : 0));
+  const [customN, setCustomN] = React.useState(() => (window.Wealthy.ClientStore ? window.Wealthy.ClientStore.list().length : 0));
   const [wmRange, setWmRange] = React.useState('1Y');
   const [dashReady, setDashReady] = React.useState(false);
 
@@ -2846,7 +2846,7 @@ function DashboardScreen({ navigate }) {
   }, []);
 
   React.useEffect(() => {
-    const Store = window.Slate.ClientStore;
+    const Store = window.Wealthy.ClientStore;
     if (!Store) return undefined;
     const on = () => { setCustomN(Store.list().length); };
     window.addEventListener(Store.EVENT_CHANGED, on);
@@ -2882,7 +2882,7 @@ function DashboardScreen({ navigate }) {
     </div>
   );
 
-  const DC = (window.Slate.Copy && window.Slate.Copy.dashboard) || {};
+  const DC = (window.Wealthy.Copy && window.Wealthy.Copy.dashboard) || {};
   const dh = DC.hero || {};
   const dp = DC.pulse || {};
   const dNS = DC.northStar || {};
@@ -3242,7 +3242,7 @@ function DashboardScreen({ navigate }) {
             </ul>
           </div>
 
-          <DemoTourStrip navigate={navigate} variant="wm" className="wm-dash-demo-strip wm-dash-rail-commands" stripLabel={((window.Slate.Copy && window.Slate.Copy.navigation && window.Slate.Copy.navigation.stripLabel) || 'Command jumps')} />
+          <DemoTourStrip navigate={navigate} variant="wm" className="wm-dash-demo-strip wm-dash-rail-commands" stripLabel={((window.Wealthy.Copy && window.Wealthy.Copy.navigation && window.Wealthy.Copy.navigation.stripLabel) || 'Command jumps')} />
         </aside>
       </div>
 
@@ -3296,8 +3296,8 @@ function DashboardScreen({ navigate }) {
 }
 
 function ClientListScreen({ navigate, hasBook }) {
-  const Store = window.Slate.ClientStore;
-  const Cc = (window.Slate.Copy && window.Slate.Copy.clients) || {};
+  const Store = window.Wealthy.ClientStore;
+  const Cc = (window.Wealthy.Copy && window.Wealthy.Copy.clients) || {};
   const Ct = Cc.table || {};
   const [addClientOpen, setAddClientOpen] = React.useState(false);
   const [tick, setTick] = React.useState(0);
@@ -3582,7 +3582,7 @@ function ClientOverviewTabWM({ clientId, row, navigate, accountIds, onOpenDrawer
   const WC = getWorkspaceCopy();
   const Wp = WC.wmPulse || {};
   const Wlinks = WC.wmDrawerLinks || [];
-  const analyticsApi = window.Slate.analytics;
+  const analyticsApi = window.Wealthy.analytics;
   const tot = analyticsApi && typeof analyticsApi.totals === 'function' ? analyticsApi.totals(accountIds) : null;
   const aum = tot ? tot.mv : clientAum(row);
   const liqMv = tot ? Math.round(tot.mv * 0.88) : Math.round(aum * 0.88);
@@ -4112,7 +4112,7 @@ function ClientStatusTab({ navigate, clientId }) {
 function ClientRefreshTab({ navigate, clientId, clientName }) {
   const [mode, setMode] = React.useState('merge');
   const onUploadClick = () => {
-    const Store = window.Slate.ClientStore;
+    const Store = window.Wealthy.ClientStore;
     if (Store && Store.get(clientId)) {
       startClientPortfolioIntake(clientId, clientName);
     } else {
@@ -4193,7 +4193,7 @@ function ClientWorkspacePending({ clientId, row, navigate, activeTab, clientLean
       )}
       {!clientLeanIntake && activeTab === 'insights' && emptyCard(
         line('insights', 'title', 'Insights after first import'),
-        line('insights', 'body', 'Slate builds concentration, tax, cash-drag, and IPS-drift insights once statements are parsed and the book is aggregated.'),
+        line('insights', 'body', 'Wealthy builds concentration, tax, cash-drag, and IPS-drift insights once statements are parsed and the book is aggregated.'),
         workspacePendingShowImport('insights'),
       )}
       {!clientLeanIntake && activeTab === 'goals' && emptyCard(
@@ -4289,9 +4289,9 @@ function WmWorkspaceDrawer({ tabId, title, onClose, clientId, row, wrapNav, navi
 
 function answerWmClientQuestion(q, row) {
   const question = (q || '').trim().toLowerCase();
-  const C = window.Slate.Copy && window.Slate.Copy.askSlateWm;
-  const foot = (C && C.footnoteSources) || 'Compiled from Slate ingest + directory row.';
-  const oos = (C && C.outOfScope) || 'Outside ingested Slate data.';
+  const C = window.Wealthy.Copy && window.Wealthy.Copy.askSlateWm;
+  const foot = (C && C.footnoteSources) || 'Compiled from Wealthy ingest + directory row.';
+  const oos = (C && C.outOfScope) || 'Outside ingested Wealthy data.';
   if (!question) return { text: 'Try a suggestion chip or ask about drift, diary, liquidity, or IPS.', foot };
   if (question.includes('drift') || question.includes('ips')) {
     return { text: `Primary drift signal: ${row.driftLabel}. Open Portfolio to compare sleeves vs IPS.`, foot };
@@ -4311,7 +4311,7 @@ function answerWmClientQuestion(q, row) {
 }
 
 function AskSlateWmDrawer({ row, onClose }) {
-  const C = (window.Slate.Copy && window.Slate.Copy.askSlateWm) || {};
+  const C = (window.Wealthy.Copy && window.Wealthy.Copy.askSlateWm) || {};
   const [q, setQ] = React.useState('');
   const [log, setLog] = React.useState(/** @type {{ q: string, a: string }[]} */ ([]));
   const [streaming, setStreaming] = React.useState(false);
@@ -4334,10 +4334,10 @@ function AskSlateWmDrawer({ row, onClose }) {
   return (
     <React.Fragment>
       <div className="wm-drawer-backdrop" role="presentation" onClick={onClose} />
-      <aside className="wm-drawer-panel wm-ask-slate-panel" aria-label={C.title || 'Ask Slate'}>
+      <aside className="wm-drawer-panel wm-ask-slate-panel" aria-label={C.title || 'Ask Wealthy'}>
         <div className="wm-drawer-head row gap-10" style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
           <div>
-            <h2 className="serif wm-drawer-title" style={{ margin: 0 }}>{C.title || 'Ask Slate'}</h2>
+            <h2 className="serif wm-drawer-title" style={{ margin: 0 }}>{C.title || 'Ask Wealthy'}</h2>
             <p className="text-3 wm-ask-context" style={{ margin: '8px 0 0', fontSize: 12 }}>
               {typeof C.contextLine === 'function' ? C.contextLine(row.name) : `Context · ${row.name}`}
             </p>
@@ -4594,7 +4594,7 @@ function ClientWorkspaceScreen({ clientId, workspaceTab: wsProp, wmDrawerTab, ta
                   {WC.wmProductBuilderJump || '+ Build structured offer'}
                 </button>
                 <button type="button" className="btn wm-ask-slate-btn" onClick={() => setAskSlateOpen(true)}>
-                  {WC.askSlateOpen || 'Ask Slate'}
+                  {WC.askSlateOpen || 'Ask Wealthy'}
                 </button>
               </React.Fragment>
             ) : null}
@@ -4709,7 +4709,7 @@ function ClientWorkspaceScreen({ clientId, workspaceTab: wsProp, wmDrawerTab, ta
 }
 
 function ProductBuilderScreen({ navigate }) {
-  const PB = (window.Slate.Copy && window.Slate.Copy.productBuilder) || {};
+  const PB = (window.Wealthy.Copy && window.Wealthy.Copy.productBuilder) || {};
   const merged = getMergedClientBook().filter(r => r.demoFull || r.portfolioIngested !== false || r.aum !== 0 || r.isCustom);
   const titles = PB.stepTitles || ['Product details', 'Terms & structure', 'Eligibility & clients', 'Review & send'];
   const [step, setStep] = React.useState(0);
@@ -4822,7 +4822,7 @@ function ProductBuilderScreen({ navigate }) {
                       <td>
                         <input type="checkbox" checked={selected.has(row.id)} onChange={() => toggle(row.id)} aria-label={`Select ${row.name}`} />
                         {row.reviewTone === 'warn' ? (
-                          <span className="wm-pb-slate-chip text-3" style={{ marginLeft: 8, fontSize: 10 }}>{PB.suggestedBySlate || 'Slate'}</span>
+                          <span className="wm-pb-slate-chip text-3" style={{ marginLeft: 8, fontSize: 10 }}>{PB.suggestedBySlate || 'Wealthy'}</span>
                         ) : null}
                       </td>
                       <td className="slate-client-name">{row.name}</td>
@@ -4917,7 +4917,7 @@ function parseClientRoute(route) {
 
   const drawerFiltered = drawerFromQuery && WM_LEGACY_DRAWER_TABS.has(drawerFromQuery) ? drawerFromQuery : null;
 
-  const Store = window.Slate.ClientStore;
+  const Store = window.Wealthy.ClientStore;
   const wmPendingIntakeClient = (() => {
     try {
       const c = Store && Store.get(id);
@@ -4971,7 +4971,7 @@ function parseClientRoute(route) {
   return ws('pulse', null);
 }
 
-window.Slate.Book = {
+window.Wealthy.Book = {
   RolePickerScreen,
   ClientDashboardScreen,
   ComplianceHomeScreen,

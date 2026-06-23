@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 64" width="220" height="64" role="img" aria-label="Wealthy">
+  <g transform="translate(0, 8) scale(0.75)">
+    <rect width="64" height="64" rx="10" fill="#0b252a"/>
+    <text x="32" y="46" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="-1">W</text>
+  </g>
+  <text x="58" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="30" font-weight="600" letter-spacing="-0.03em" fill="#0b1926">Wealthy</text>
+</svg>

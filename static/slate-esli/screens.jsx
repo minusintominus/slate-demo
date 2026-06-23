@@ -1,8 +1,8 @@
-// Slate — Household screen (Summary · Holdings · Diversification · Accounts) +
+// Wealthy — Household screen (Summary · Holdings · Diversification · Accounts) +
 // Holding detail · Insights · Insight detail. The household screen collapses what
 // were three top-level pages (Overview, Portfolio, Accounts) into a single tabbed view.
 
-const { Icons, fmt, POSITIONS, ACCOUNTS, HOUSEHOLD, HOUSEHOLD_BRIEFING, INSIGHTS, CLIENT_BOOK, HOUSEHOLD_CASHFLOW, ALT_CASHFLOW, Charts, analytics } = window.Slate;
+const { Icons, fmt, POSITIONS, ACCOUNTS, HOUSEHOLD, HOUSEHOLD_BRIEFING, INSIGHTS, CLIENT_BOOK, HOUSEHOLD_CASHFLOW, ALT_CASHFLOW, Charts, analytics } = window.Wealthy;
 
 // Today's date — synthetic but consistent with the rest of the demo (May 7, 2026).
 // Used by Briefing and other date-aware logic.
@@ -106,7 +106,7 @@ function slateRoutePath() {
 // ============ Household (tabbed) ============
 /** @param {{ navigate: Function, accountIds: string[], portfolioBase?: string, embedded?: boolean, wmHouseholdEmbed?: boolean }} props When portfolioBase is set (e.g. clients/marchetti/portfolio), sub-tabs use ?sub=. */
 function HouseholdScreen({ navigate, accountIds, portfolioBase, embedded, wmHouseholdEmbed }) {
-  const BookRole = typeof window !== 'undefined' && window.Slate && window.Slate.Book;
+  const BookRole = typeof window !== 'undefined' && window.Wealthy && window.Wealthy.Book;
   const embeddedClientSlim = Boolean(
     embedded && BookRole && BookRole.getDemoRole && BookRole.getDemoRole() === 'client',
   );
@@ -148,7 +148,7 @@ function HouseholdScreen({ navigate, accountIds, portfolioBase, embedded, wmHous
     setTab(t);
   };
 
-  const PortfolioCopy = window.Slate.Copy && window.Slate.Copy.portfolio;
+  const PortfolioCopy = window.Wealthy.Copy && window.Wealthy.Copy.portfolio;
   const pTab = PortfolioCopy && PortfolioCopy.tabs ? PortfolioCopy.tabs : {};
 
   return (
@@ -203,13 +203,13 @@ function SummaryTab({ navigate, accountIds, setTabUrl, embeddedClientSlim, wmHou
   const filteredAccts = accountIds && accountIds.length ? accts.filter(a => accountIds.includes(a.id)) : accts;
   const top = analytics.concentrations(accountIds).slice(0, 5);
 
-  const BookApi = typeof window !== 'undefined' && window.Slate && window.Slate.Book;
+  const BookApi = typeof window !== 'undefined' && window.Wealthy && window.Wealthy.Book;
   const [summaryChartRange, setSummaryChartRange] = React.useState('1Y');
   const chartPerf =
     BookApi && BookApi.buildClientPerformanceComparisonSeries
       ? BookApi.buildClientPerformanceComparisonSeries(total.mv, summaryChartRange)
       : null;
-  const PerfCopy = window.Slate.Copy && window.Slate.Copy.portfolio;
+  const PerfCopy = window.Wealthy.Copy && window.Wealthy.Copy.portfolio;
   const seriesForChart =
     chartPerf && chartPerf.series
       ? (wmHouseholdEmbed ? chartPerf.series.filter(s => s.name === 'Portfolio' || (s.name && s.name.includes('60/40'))) : chartPerf.series)
@@ -1305,7 +1305,7 @@ function InsightDetail({ id, navigate, clientView = false }) {
         {i.impact.reposition ? <div className="kpi" title="Capital being moved within the household as a result of this insight." style={{ cursor:'help' }}><span className="label">{clientView ? 'Illustrative repositioning' : 'Repositioned'}</span><span className="v lg">{fmt.money(i.impact.reposition,{compact:true})}</span></div> : null}
         {i.impact.taxSaved ? <div className="kpi" title="Estimated tax saved by acting on this insight (loss harvesting, deferral, charitable basis, etc.)." style={{ cursor:'help' }}><span className="label">Tax saved</span><span className="v lg" style={{ color:'var(--pos)' }}>{fmt.money(i.impact.taxSaved,{compact:true})}</span></div> : null}
         {i.impact.incomeLift ? <div className="kpi" title="Estimated additional annual income from this action." style={{ cursor:'help' }}><span className="label">Income lift</span><span className="v lg" style={{ color:'var(--pos)' }}>+{fmt.money(i.impact.incomeLift,{compact:true})}/yr</span></div> : null}
-        <div className="kpi" title="Slate's confidence in the surfaced fact and recommended actions." style={{ cursor:'help' }}><span className="label">Confidence</span><span className="v lg">High</span></div>
+        <div className="kpi" title="Wealthy's confidence in the surfaced fact and recommended actions." style={{ cursor:'help' }}><span className="label">Confidence</span><span className="v lg">High</span></div>
       </div>
       <div className="section">
         <h2 className="serif">{clientView ? 'What your advisor may suggest' : 'Recommended actions'}</h2>
@@ -1533,7 +1533,7 @@ function BriefingScreen({ navigate }) {
         <div className="card" style={{ padding: 24 }}>
           <h3 className="serif" style={{ margin: 0, fontSize: 16 }}>Team & advisors</h3>
           <hr className="divider dashed" style={{ margin:'12px 0' }}/>
-          <div className="label">Slate team</div>
+          <div className="label">Wealthy team</div>
           <div className="stack stack-2 mt-8" style={{ fontSize: 13 }}>
             {b.team.map((t, i) => (
               <div key={i}><b>{t.name}</b><span className="text-3"> · {t.role}{t.primary ? ' · primary' : ''}</span></div>
@@ -1587,4 +1587,4 @@ function BriefingScreen({ navigate }) {
   );
 }
 
-window.Slate.Screens = { HouseholdScreen, HoldingDetail, InsightsScreen, InsightDetail, BriefingScreen };
+window.Wealthy.Screens = { HouseholdScreen, HoldingDetail, InsightsScreen, InsightDetail, BriefingScreen };

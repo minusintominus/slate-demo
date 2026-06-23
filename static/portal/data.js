@@ -1,4 +1,4 @@
-// Slate — mock data fixture (the Next.js package mirrors this as TS)
+// Wealthy — mock data fixture (the Next.js package mirrors this as TS)
 (function () {
 
 const POSITIONS = [
@@ -166,7 +166,7 @@ const HOUSEHOLD_BRIEFING = {
   nextMeeting: {
     date:'2026-05-19', time:'10:00 ET',
     type:'Family review · 1:1',
-    location:'Slate offices · 5th Ave',
+    location:'Wealthy offices · 5th Ave',
     attendees:['Marco Marchetti','Giulia Marchetti','Christine Holloway','David Chen'],
     agenda:[
       'Alts pacing plan signoff ($15M / 4 commitments)',
@@ -641,8 +641,8 @@ const COMPLIANCE_KYC = {
   ],
 };
 
-window.Slate = window.Slate || {};
-Object.assign(window.Slate, {
+window.Wealthy = window.Wealthy || {};
+Object.assign(window.Wealthy, {
   POSITIONS, ACCOUNTS, HOUSEHOLD, HOUSEHOLD_BRIEFING, STATEMENTS, INSIGHTS,
   ALT_DEALS, ALT_THESES, ALT_STRATEGY_MIX, ALT_JCURVE, ALT_CASHFLOW, ALT_UNFUNDED_LADDER, HOUSEHOLD_CASHFLOW,
   SP_RFQ, SP_QUOTES, SP_TEMPLATES, SP_HISTORY, SP_BOOK, SP_CALENDAR,

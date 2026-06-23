@@ -1,4 +1,4 @@
-// Slate — shared icons, helpers, mock data
+// Wealthy — shared icons, helpers, mock data
 // Used by demo HTML. The Next.js handoff has these as TS modules in src/lib.
 (function () {
 
@@ -68,22 +68,22 @@ const fmtShortDateFull = (d) => {
   }
 };
 
-window.Slate = window.Slate || {};
-window.Slate.Icons = Icons;
-window.Slate.fmt = { money: fmtMoney, pct: fmtPct, num: fmtNum, bps: fmtBps, relDays: fmtRelDays, shortDateFull: fmtShortDateFull };
+window.Wealthy = window.Wealthy || {};
+window.Wealthy.Icons = Icons;
+window.Wealthy.fmt = { money: fmtMoney, pct: fmtPct, num: fmtNum, bps: fmtBps, relDays: fmtRelDays, shortDateFull: fmtShortDateFull };
 /** Paths relative to index.html */
 /**
  * Paths relative to this SPA's index.html (`…/portal/index.html`) so brand
  * assets resolve on the same host as the Kit app (../brand → site root /brand).
  */
-window.Slate.BRAND = {
-  lockupLight: '../brand/slate-lockup-light.png?v=2',
-  lockupDark: '../brand/slate-lockup-dark.png?v=2',
-  poweredByLight: '../brand/powered-by-slate-light.png?v=1',
-  poweredByDark: '../brand/powered-by-slate-dark.png?v=1',
-  faviconLight: '../brand/favicon.png',
-  faviconDark: '../brand/favicon-dark.png',
-  appleTouchIcon: '../brand/apple-touch-icon.png',
+window.Wealthy.BRAND = {
+  lockupLight: '../brand/wealthy-lockup-light.svg?v=2',
+  lockupDark: '../brand/wealthy-lockup-dark.svg?v=2',
+  poweredByLight: '../brand/powered-by-wealthy-light.svg?v=2',
+  poweredByDark: '../brand/powered-by-wealthy-dark.svg?v=2',
+  faviconLight: '../brand/favicon.ico',
+  faviconDark: '../brand/favicon.ico',
+  appleTouchIcon: '../brand/apple-touch-icon.png?v=2',
 };
 
 /**

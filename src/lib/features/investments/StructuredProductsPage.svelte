@@ -185,7 +185,7 @@
       <p class="text-2 mt-2">
         {client
           ? `${client.name}'s held structures alongside the live multi-issuer RFQ workflow.`
-          : 'Slate displays quotes from multiple issuers in parallel, normalizes terms for an apples-to-apples comparison and tracks fill quantity.'}
+          : 'Wealthy displays quotes from multiple issuers in parallel, normalizes terms for an apples-to-apples comparison and tracks fill quantity.'}
       </p>
     </div>
   </PageHeader>

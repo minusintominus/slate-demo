@@ -21,8 +21,8 @@
 
   const portalClientHome = `${base}/portal/dashboard`;
   const portalComplianceHome = `${base}/portal/compliance/inbox`;
-  const lockupLight = `${base}/brand/slate-lockup-light.png?v=2`;
-  const lockupDark = `${base}/brand/slate-lockup-dark.png?v=2`;
+  const lockupLight = `${base}/brand/wealthy-lockup-light.svg?v=2`;
+  const lockupDark = `${base}/brand/wealthy-lockup-dark.svg?v=2`;
 
   const wmFeatures = [
     'Unified book management',
@@ -150,7 +150,7 @@
   <header class="role-topbar-shell">
     <div class="role-topbar-inner">
       <div class="role-topbar-left">
-        <a class="role-topbar-brand" href="{base}/" aria-label="Slate Private Wealth home">
+        <a class="role-topbar-brand" href="{base}/" aria-label="Wealthy home">
           <span class="role-topbar-logo-frame">
             {#if $theme === 'dark'}
               <img class="role-topbar-logo" src={lockupDark} alt="" width="240" height="60" decoding="async" />
@@ -181,17 +181,17 @@
         >
           <a
             class="role-nav-link"
-            href="https://viaslate.com/"
+            href="https://usewealthy.com/"
             target="_blank"
             rel="noopener noreferrer"
             onclick={closeMobileNav}>Main Website</a
           >
           <a
             class="role-nav-cta"
-            href="https://cal.eu/connect"
+            href="https://cal.com/usewealthy/intro"
             target="_blank"
             rel="noopener noreferrer"
-            onclick={closeMobileNav}>Request Walkthrough</a
+            onclick={closeMobileNav}>Request a Private Briefing</a
           >
         </nav>
       </div>
@@ -220,9 +220,9 @@
   <main class="role-main">
     <section class="role-hero">
       <div class="role-hero-meta">{currentDateLabel} · Role selection</div>
-      <h1 class="role-title">Welcome to Slate</h1>
+      <h1 class="role-title">Welcome to Wealthy</h1>
       <p class="role-hero-sub">
-        Experience the new era of wealth management. Select a workstation to begin.
+        Experience the operating layer for Canadian wealth. Select a role to begin.
       </p>
     </section>
 
@@ -233,14 +233,14 @@
             type="button"
             class="role-card role-card--wm"
             onclick={pickWm}
-            aria-label="Open My Workstation"
+            aria-label="Open Wealth Manager workstation"
           >
             <div class="role-card-body">
               <span class="role-card-pill">Recommended start</span>
               <div class="role-card-icon-wrap" aria-hidden="true">
                 {@html Icons.table}
               </div>
-              <h2 class="role-card-h">My Workstation</h2>
+              <h2 class="role-card-h">Wealth Manager</h2>
               <p class="role-card-p">Advisor mission control for meetings, portfolio health, and daily workflows.</p>
               <div class="role-module-list">
                 {#each wmFeatures as line}
@@ -259,14 +259,14 @@
             type="button"
             class="role-card role-card--client"
             onclick={pickClient}
-            aria-label="Open Client Experience"
+            aria-label="Open Client view"
           >
             <div class="role-card-body">
               <span class="role-card-pill">You deliver this</span>
               <div class="role-card-icon-wrap" aria-hidden="true">
                 {@html Icons.spark}
               </div>
-              <h2 class="role-card-h">Client Experience</h2>
+              <h2 class="role-card-h">Client</h2>
               <p class="role-card-p">White-labeled client portal for clarity and trust. You stay at the center.</p>
               <div class="role-module-list">
                 {#each clientFeatures as line}
@@ -285,7 +285,7 @@
             type="button"
             class="role-card role-card--compliance"
             onclick={pickCompliance}
-            aria-label="Open Compliance"
+            aria-label="Open Compliance view"
           >
             <div class="role-card-body">
               <span class="role-card-pill">Runs with you</span>
@@ -313,7 +313,7 @@
     <footer class="role-bottom-strip" aria-label="Footer">
       <div class="role-bottom-disclaimer">
         <p class="role-footer-copy">
-          Slate Private Wealth is a product demonstration. In production, your firm would connect identity, custody,
+          Wealthy is a product demonstration. In production, your firm would connect identity, custody,
           and policy. This build uses synthetic data only.
         </p>
       </div>

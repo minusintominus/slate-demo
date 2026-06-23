@@ -1,6 +1,6 @@
-// Slate — demo disclaimer dialog (parity with SvelteKit DisclaimerModal)
+// Wealthy — demo disclaimer dialog (parity with SvelteKit DisclaimerModal)
 (function initDisclaimerModal() {
-  const { Icons } = window.Slate;
+  const { Icons } = window.Wealthy;
 
   function Row({ label, children }) {
     return (
@@ -25,7 +25,7 @@
           <div className="slate-disclaimer-head">
             <div>
               <div className="slate-disclaimer-eyebrow">Demo environment</div>
-              <h2 className="slate-disclaimer-title">This is a demonstration of Slate.</h2>
+              <h2 className="slate-disclaimer-title">This is a demonstration of Wealthy.</h2>
               <p className="slate-disclaimer-sub">
                 Read these notices before clicking around — they apply to every page in this build.
               </p>
@@ -38,16 +38,16 @@
           <div className="slate-disclaimer-body">
             <Row label="Software vs. data">
               <p>
-                Slate is a technology provider; this environment exists only to demonstrate the software.
-                Wealth-management firms that license Slate operate it in their own infrastructure — every
+                Wealthy is a technology provider; this environment exists only to demonstrate the software.
+                Wealth-management firms that license Wealthy operate it in their own infrastructure — every
                 household, account, holding, follow-up, RFQ, and forecast shown here is synthetic. In a production
-                deployment, the licensee firm hosts and controls all client data; Slate does not store, process,
+                deployment, the licensee firm hosts and controls all client data; Wealthy does not store, process,
                 transmit, or have visibility into it.
               </p>
             </Row>
             <Row label="No warranty">
               <p>
-                Slate makes no representations or warranties about the accuracy, completeness, suitability,
+                Wealthy makes no representations or warranties about the accuracy, completeness, suitability,
                 security, or confidentiality of any data, calculation, model output, or workflow shown.
                 Performance lines, cashflow forecasts, parser confidence figures, and benchmark comparisons are
                 illustrative only.
@@ -76,10 +76,10 @@
             </Row>
             <Row label="Regulated activity">
               <p>
-                Slate is not a registered investment adviser, broker-dealer, custodian, or other regulated financial
+                Wealthy is not a registered investment adviser, broker-dealer, custodian, or other regulated financial
                 institution in any jurisdiction. The workflows depicted (RFQs, onboarding,
                 alternative-investment subscriptions, performance reporting, etc.) are how a licensee firm&apos;s
-                authorised personnel would use the software — not activity Slate itself performs.
+                authorised personnel would use the software — not activity Wealthy itself performs.
               </p>
             </Row>
             <Row label="No offer · hypothetical performance">
@@ -94,7 +94,7 @@
               <p>
                 Custodian names, dealer names, fund sponsors, ticker symbols, indices, and benchmarks shown are used
                 for illustration only. Their inclusion does not imply endorsement of, partnership with, sponsorship
-                by, or any relationship between Slate and the named entities. All trademarks remain the property of
+                by, or any relationship between Wealthy and the named entities. All trademarks remain the property of
                 their respective owners.
               </p>
             </Row>
@@ -124,5 +124,5 @@
     );
   }
 
-  window.Slate.DisclaimerModal = DisclaimerModal;
+  window.Wealthy.DisclaimerModal = DisclaimerModal;
 })();

@@ -1,16 +1,16 @@
 /**
- * Slate — user-facing copy (source of truth for strings).
+ * Wealthy — user-facing copy (source of truth for strings).
  * Organised by screen → component → state. Dynamic fragments are functions where noted.
- * @see Slate Private Wealth Platform UX spec v1.0
+ * @see Wealthy Platform UX spec v1.0
  */
 (function () {
-  window.Slate = window.Slate || {};
+  window.Wealthy = window.Wealthy || {};
 
   /** @type {Record<string, unknown>} */
   const Copy = {
     global: {
-      product: 'Slate',
-      tagline: 'Private Wealth Platform',
+      product: 'Wealthy',
+      tagline: 'Wealth Management, Unified.',
       toneNote: 'Professional, direct, present tense, active voice — zero filler.',
     },
 
@@ -299,7 +299,7 @@
       wmSublineSegment: (row) => `${row.acctCount} accounts · ${row.custodians} · ${row.familyType}`,
       wmSublineDefault: (row) => `${row.acctCount} accounts · ${row.custodians}`,
 
-      askSlateOpen: 'Ask Slate',
+      askSlateOpen: 'Ask Wealthy',
       /** WM canonical surface tabs — Pulse / Portfolio / Alts & structured */
       wmTabStrip: {
         pulse: 'Pulse',
@@ -362,7 +362,7 @@
         insights: {
           title: 'Insights after first import',
           body:
-            'Slate builds concentration, tax, cash-drag, and IPS-drift insights once statements are parsed and the book is aggregated.',
+            'Wealthy builds concentration, tax, cash-drag, and IPS-drift insights once statements are parsed and the book is aggregated.',
         },
         goals: {
           title: 'Goals & outcomes',
@@ -468,17 +468,17 @@
       prevHash: 'clients/marchetti/alts',
       bookSummarySelected: (n, am) => `${n} clients selected · estimated book allocation ${am}`,
       exit: 'Exit builder',
-      suggestedBySlate: 'Suggested by Slate',
+      suggestedBySlate: 'Suggested by Wealthy',
     },
 
     askSlateWm: {
-      title: 'Ask Slate',
+      title: 'Ask Wealthy',
       contextLine: (name) => `Context · ${name}`,
       disclaimer:
-        'Slate summarizes portfolio telemetry and onboarding status in-app. Nothing here is suitability, tax, or execution advice.',
+        'Wealthy summarizes portfolio telemetry and onboarding status in-app. Nothing here is suitability, tax, or execution advice.',
       placeholder: 'Ask about this client…',
-      footnoteSources: 'Answer compiled from Slate household snapshot + ingest metadata.',
-      outOfScope: 'That topic sits outside ingested Slate data — check custodian feeds or escalate to specialist teams.',
+      footnoteSources: 'Answer compiled from Wealthy household snapshot + ingest metadata.',
+      outOfScope: 'That topic sits outside ingested Wealthy data — check custodian feeds or escalate to specialist teams.',
       promptChips: [
         'Where is IPS drift widest?',
         'Summarize diary and review risk.',
@@ -498,5 +498,5 @@
     return `${n}d`;
   }
 
-  window.Slate.Copy = Copy;
+  window.Wealthy.Copy = Copy;
 })();

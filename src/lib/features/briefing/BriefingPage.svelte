@@ -229,7 +229,7 @@
     <Card class="p-6">
       <h3 class="font-[var(--font-display)] m-0 family-title">Team & advisors</h3>
       <hr class="b-divider" />
-      <div class="cf-label">Slate team</div>
+      <div class="cf-label">Wealthy team</div>
       <div class="b-people mt-2">
         {#each briefing.team as t (t.name)}
           <div><b>{t.name}</b><span class="text-ink3"> · {t.role}{t.primary ? ' · primary' : ''}</span></div>

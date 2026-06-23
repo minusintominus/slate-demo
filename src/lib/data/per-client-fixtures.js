@@ -187,7 +187,7 @@ export const WHITMORE_BRIEFING = {
     type: 'Annual trustee review',
     date: '2026-05-22',
     time: '14:00 ET',
-    location: 'Slate office · video call',
+    location: 'Wealthy office · video call',
     attendees: ['Theodore Whitmore', 'Margaret Whitmore', 'David Whitmore', 'Christine Holloway'],
     agenda: [
       'Review overdue — file 2025 trustee report within grace window',
@@ -449,7 +449,7 @@ export const SATO_BRIEFING = {
     type: 'Alts pacing review',
     date: '2026-05-22',
     time: '11:00 PT',
-    location: 'Slate office · Palo Alto',
+    location: 'Wealthy office · Palo Alto',
     attendees: ['Kenji Sato', 'Christine Holloway', 'David Chen'],
     agenda: [
       'Pine Ridge II capital call ($1.6M, wire by May 22)',
